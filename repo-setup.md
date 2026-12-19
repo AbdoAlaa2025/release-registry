@@ -37,11 +37,17 @@
 
 ## ٥) الريبوهات المغطاة (18)
 **عامة (10):** wird-releases · riwaq-releases · farmworld-releases · arabyti-releases · saydalyaty-releases · aladdin-ads-releases · newzy-releases · daleel-releases · qahwa-releases · omega-releases
-**خاصة (8):** expense-manager-android · ai-community-android · matgary-android · IDEORA · nexcall · taf3eel-android · aladdin-archive · pharmacy-releases
+**خاصة (7):** expense-manager-android · ai-community-android · matgary-android · IDEORA · nexcall · taf3eel-android · aladdin-archive
+
+**`pharmacy-releases`** فيه الحارس كمان، بس **مش قناة نشر**: خاص (404 من غير توكن) ومهجور. لينك صيدليتي للناس هو **`saydalyaty-releases`** (عام، 122 إصدار، آخرها v0.4.91).
 
 **ملاحظة:** التطبيق الواحد ممكن يكون ليه أكتر من ريبو (`extra_repos` في السجل) — كلهم لازم يعدّوا من نفس الحارس.
 
 ## ٦) بنود مفتوحة (مش بتاعت الحارس — ممنوع تتصلح من هنا)
-- **`pharmacy-releases` بينشر `assembleDebug`** — لازم يتحول لـ`release` قبل أي نشر. ده عطل في الريبو نفسه مش في الحارس، والريبو مش بتاع اللي بيقرا الملف ده.
 - **Actions على الريبوهات الخاصة مش بيشتغل** (الجوب بيفشل في ثواني بـ0 خطوات = دقايق Actions خلصت). الحارس على الريبوهات دي مش بيشتغل لحد ما الدقايق ترجع؛ `publish_apk.sh` هو خط الدفاع الوحيد هناك.
-- **`pharmacy-releases` آخر إصدار منشور (v0.1.0) بالختم القديم `397b4d4f`** — المسجّل `843be672`.
+- **الريبو الخاص مش هو لينك التنزيل.** قبل ما تعتبر أي ريبو قناة نشر، اتأكد إنه بيرد 200 من غير توكن ومنه فعلًا بينزل الناس. `pharmacy-releases` كان 404 (خاص) و`saydalyaty-releases` هو اللي شغال.
+
+## ٧) ملاحظات تطبيقات (من وكيل صيدليتي)
+- **صيدليتي:** ماكينة بناء شغالة (Gradle + JDK 17 في الساندبوكس) — **مش محتاجة Actions**.
+- الـkeystore متكومّت في ريبو المصدر الخاص، والباسورد في الڤولت.
+- `minSdk 23 · targetSdk 34`، وفيه `RECEIVE_BOOT_COMPLETED` و`POST_NOTIFICATIONS`.

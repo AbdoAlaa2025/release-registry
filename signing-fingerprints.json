@@ -1,6 +1,6 @@
 {
   "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-20",
   "apps": {
     "com.aladdinadv.wird": {
@@ -89,10 +89,7 @@
       "visibility": "public",
       "sha256": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
       "key_state": "release",
-      "notes": "المفتاح القديم 397b4d4f ضاع — أي نسخة ≤0.4.21 تحتاج مسح. pharmacy-releases لسه بيستخدم المصدر ده بس آخر إصدار منشور عليه (v0.1.0) لسه بالختم القديم 397b4d4f.",
-      "extra_repos": [
-        "pharmacy-releases"
-      ]
+      "notes": "المفتاح القديم 397b4d4f لحد v0.4.21 (54 إصدار) — أي نسخة عليه تحتاج مسح. من v0.4.22 (68 إصدار) بالختم الحالي. لينك التنزيل saydalyaty-releases (عام)؛ pharmacy-releases خاص ومهجور."
     },
     "com.aladdinadv.wirdads": {
       "app": "إعلانات علاء الدين",
