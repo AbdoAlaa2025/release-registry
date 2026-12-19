@@ -1,0 +1,32 @@
+name: registry-guard
+
+# أي تعديل على السجل: لو ختم تطبيق اتغير من غير بلوك "rotation" موثّق
+# (date + approved_by + reason) الـworkflow يفشل — عشان تغيير الختم يبان وميبقاش صامت.
+on:
+  push:
+    paths:
+      - "signing-fingerprints.json"
+  pull_request:
+    paths:
+      - "signing-fingerprints.json"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: قارن بالنسخة السابقة
+        run: |
+          set -euo pipefail
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            git show HEAD~1:signing-fingerprints.json > /tmp/old.json
+            python3 tools/registry_check.py /tmp/old.json signing-fingerprints.json
+          else
+            echo "أول كوميت — مفيش نسخة سابقة تتقارن"
+          fi
