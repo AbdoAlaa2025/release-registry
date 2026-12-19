@@ -1,6 +1,6 @@
 {
   "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-20",
   "apps": {
     "com.aladdinadv.wird": {
@@ -193,5 +193,10 @@
     "36eb32815b1eba9a146c424b0a5fd71864e625ab8a94594efffa17f8b3e5daa7",
     "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5"
   ],
-  "_history_note": "sha256_history = كل ختم اتنشر فعلًا لنفس التطبيق، من الأقدم للأحدث (اتحسب من الأصول المنشورة نفسها 2026-12-20). الحارس بيقبل sha256 بس؛ أي ختم تاني في التاريخ بيترفض برسالة «ختم قديم»."
+  "_history_note": "sha256_history = كل ختم اتنشر فعلًا لنفس التطبيق، من الأقدم للأحدث (اتحسب من الأصول المنشورة نفسها 2026-12-20). الحارس بيقبل sha256 بس؛ أي ختم تاني في التاريخ بيترفض برسالة «ختم قديم».",
+  "_publish_policy": {
+    "tests_proof_required": true,
+    "rule": "أي رفع لازم ييجي معاه test-proof.json فيه tests_rc=0 وtests_cmd. tools/publish_apk.sh بيرفض من غيرهم، وsigning-guard.yml بيرجّع الإصدار draft لو الإثبات ناقص أو tests_rc مش صفر.",
+    "build_scripts": "أي سكربت بناء لازم يوقف عند أول فشل: set -euo pipefail أو exit 1 صريح بعد التستات. ممنوع || true أو continue-on-error بعد تستات."
+  }
 }

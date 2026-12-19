@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="guard-selftest-${GITHUB_RUN_NUMBER}-bad"
-          if REGISTRY_URL=file:///tmp/wrong.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" > /tmp/d.txt 2>&1; then
+          if TESTS_RC=0 TESTS_CMD="selftest" REGISTRY_URL=file:///tmp/wrong.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" > /tmp/d.txt 2>&1; then
             echo "::error::publish_apk.sh رفع رغم الختم الغلط"; cat /tmp/d.txt; exit 1
           fi
           cat /tmp/d.txt
@@ -81,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="guard-selftest-${GITHUB_RUN_NUMBER}-good"
-          REGISTRY_URL=file:///tmp/real.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" | tee /tmp/e.txt
+          TESTS_RC=0 TESTS_CMD="selftest" REGISTRY_URL=file:///tmp/real.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" | tee /tmp/e.txt
           n=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')
           echo "assets=$n"
           [ "$n" = "1" ]
