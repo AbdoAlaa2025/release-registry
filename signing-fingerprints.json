@@ -1,6 +1,6 @@
 {
   "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
-  "version": 3,
+  "version": 4,
   "updated": "2026-12-20",
   "apps": {
     "com.aladdinadv.wird": {
@@ -89,7 +89,10 @@
       "visibility": "public",
       "sha256": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
       "key_state": "release",
-      "notes": "المفتاح القديم 397b4d4f ضاع — أي نسخة ≤0.4.21 تحتاج مسح"
+      "notes": "المفتاح القديم 397b4d4f ضاع — أي نسخة ≤0.4.21 تحتاج مسح. pharmacy-releases لسه بيستخدم المصدر ده بس آخر إصدار منشور عليه (v0.1.0) لسه بالختم القديم 397b4d4f.",
+      "extra_repos": [
+        "pharmacy-releases"
+      ]
     },
     "com.aladdinadv.wirdads": {
       "app": "إعلانات علاء الدين",
@@ -130,6 +133,14 @@
       "sha256": "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a",
       "key_state": "release",
       "notes": ""
+    },
+    "com.omegaai.app": {
+      "app": "OMEGA AI",
+      "repo": "omega-releases",
+      "visibility": "public",
+      "sha256": "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a",
+      "key_state": "release",
+      "notes": "الختم ده من الـAPKs المنشورة نفسها (vc25 · vc28 · vc29) — التلاتة بنفس المفتاح. المفتاح القديم ضاع واتجدد 17 ديسمبر."
     }
   },
   "repo_verified_at": "2026-12-20",

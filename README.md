@@ -20,6 +20,12 @@ https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/signing-fin
 
 مفيش أي مفتاح خاص ولا كلمة سر هنا — بصمات بس، عشان كده الريبو public.
 
+## قاعدة ملزمة
+
+**النشر من غير `tools/publish_apk.sh` ممنوع.** أي رفع APK لازم يعدّي من السكربت ده الأول؛
+هو اللي بيشغّل الحارس قبل الرفع، ولو الحارس رفض مفيش رفع خالص. أي رفع بـAPI على طول
+بيتفحص بعد كده، والإصدار بيرجع draft.
+
 ## فين بيشتغل
 
 - **كل ريبو إصدار** فيه `.github/workflows/signing-guard.yml`:
@@ -53,6 +59,7 @@ keytool -printcert -jarfile app.apk | grep SHA256
 
 ## الحالة
 
-- 16 تطبيق مسجّلين.
-- **OMEGA (`com.omegaai.app`) مش مسجّل** — أي نشر ليه هيتوقف لحد ما يتسجل.
+- 17 تطبيق مسجّلين.
+- **OMEGA (`com.omegaai.app`)** مسجّل على الختم `789892a1…` (اللي في vc25/vc28/vc29 المنشورين).
+- **صيدليتي** ليها ريبو تاني `pharmacy-releases` (`extra_repos`) — آخر إصدار منشور عليه لسه بالختم القديم `397b4d4f`.
 - **`com.godot.game` مرفوض**: نيو زي vc131→vc135 طلعوا بالاسم ده، والحارس بيمنعهم.

@@ -1,0 +1,41 @@
+# تجهيز الحارس في كل ريبو — خطوات الحرف
+
+> **قاعدة ملزمة: النشر من غير `tools/publish_apk.sh` ممنوع.**
+> أي رفع APK لأي إصدار لازم يعدّي من `tools/publish_apk.sh` الأول — هو اللي بيشغّل الحارس
+> قبل الرفع، ولو الحارس رفض مفيش رفع خالص. أي رفع بـAPI على طول بيتفحص بعد كده وبيرجع draft.
+
+## ١) السجل المركزي (مرة واحدة)
+- ريبو **public** اسمه `release-registry` في حساب `AbdoAlaa2025`، فيه ملف واحد: `signing-fingerprints.json`.
+- **الرابط المركزي:** `https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/signing-fingerprints.json`
+- ليه public: البصمات مش سر، والقراءة من الـCI من غير توكن أبسط وأوثق.
+- تحديثه = تعديل ملف واحد → كل الريبوهات تتبع في البيلد الجاي.
+
+## ٢) في كل ريبو
+1. `tools/signing_guard.py` في الريبو.
+2. `tools/publish_apk.sh` في الريبو — **وده مسار النشر الوحيد المسموح**:
+   ```
+   tools/publish_apk.sh <ملف.apk> <tag> [owner/repo]
+   ```
+   بيجيب السجل، يشغّل الحارس، ولو عدّى بس بيعمل الإصدار ويرفع.
+3. `.github/workflows/signing-guard.yml`:
+   - `release: published` (وبيشتغل كمان لما يتضاف أصل) → يفحص كل أصول الإصدار، ولو فيه مخالفة الإصدار يرجع **draft**.
+   - `push` لملف `.apk` → يفحص الملفات الجديدة، والمرفوض بيتحجز في `_blocked/`.
+   - تشغيل يدوي → يفحص لينك APK أو كل ملفات الـAPK في الشجرة، من غير نشر.
+4. لو الريبو بيبني بأكثر من flavor/ABI، الحارس يتشغّل على **كل** APK قبل أي رفع.
+
+## ٣) قواعد الحارس (بيعملها فعلًا)
+- اسم الحزمة مش في السجل → **فشل**.
+- الختم مختلف → **فشل** والرسالة بتطبع الاتنين.
+- الشهادة فيها `Android Debug` → **فشل**.
+- `debuggable=true` أو `testOnly=true` → **فشل**.
+- مفيش توقيع مقروء → **فشل**.
+
+## ٤) اختبار الحارس
+- `release-registry/.github/workflows/guard-selftest.yml` بيثبت الخمس حالات (صح · ختم غلط · حزمة مش مسجّلة · النشر بيتوقف قبل الرفع · النشر بيرجع شغال).
+- في أي ريبو: شغّل `signing-guard` يدوي بلينك APK، أو اعمل إصدار تجريبي وشوفه بيترجّع draft ولا لأ.
+
+## ٥) الريبوهات المغطاة (18)
+**عامة (10):** wird-releases · riwaq-releases · farmworld-releases · arabyti-releases · saydalyaty-releases · aladdin-ads-releases · newzy-releases · daleel-releases · qahwa-releases · omega-releases
+**خاصة (8):** expense-manager-android · ai-community-android · matgary-android · IDEORA · nexcall · taf3eel-android · aladdin-archive · pharmacy-releases
+
+**ملاحظة:** التطبيق الواحد ممكن يكون ليه أكتر من ريبو (`extra_repos` في السجل) — كلهم لازم يعدّوا من نفس الحارس.
