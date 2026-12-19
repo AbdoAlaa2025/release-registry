@@ -9,6 +9,7 @@
 - **الرابط المركزي:** `https://raw.githubusercontent.com/AbdoAlaa2025/release-registry/main/signing-fingerprints.json`
 - ليه public: البصمات مش سر، والقراءة من الـCI من غير توكن أبسط وأوثق.
 - تحديثه = تعديل ملف واحد → كل الريبوهات تتبع في البيلد الجاي.
+- **انتباه:** الرابط الخام `raw.githubusercontent.com` بيقدم نسخة قديمة لحد **5 دقايق** بعد أي تعديل (`cache-control: max-age=300`). لو عدّلت السجل وشغّلت فحص فورًا، ممكن تقرا النسخة القديمة — استنى دقيقتين أو زوّد `?cb=<رقم>` مع `Cache-Control: no-cache`.
 
 ## ٢) في كل ريبو
 1. `tools/signing_guard.py` في الريبو.
@@ -39,3 +40,8 @@
 **خاصة (8):** expense-manager-android · ai-community-android · matgary-android · IDEORA · nexcall · taf3eel-android · aladdin-archive · pharmacy-releases
 
 **ملاحظة:** التطبيق الواحد ممكن يكون ليه أكتر من ريبو (`extra_repos` في السجل) — كلهم لازم يعدّوا من نفس الحارس.
+
+## ٦) بنود مفتوحة (مش بتاعت الحارس — ممنوع تتصلح من هنا)
+- **`pharmacy-releases` بينشر `assembleDebug`** — لازم يتحول لـ`release` قبل أي نشر. ده عطل في الريبو نفسه مش في الحارس، والريبو مش بتاع اللي بيقرا الملف ده.
+- **Actions على الريبوهات الخاصة مش بيشتغل** (الجوب بيفشل في ثواني بـ0 خطوات = دقايق Actions خلصت). الحارس على الريبوهات دي مش بيشتغل لحد ما الدقايق ترجع؛ `publish_apk.sh` هو خط الدفاع الوحيد هناك.
+- **`pharmacy-releases` آخر إصدار منشور (v0.1.0) بالختم القديم `397b4d4f`** — المسجّل `843be672`.
