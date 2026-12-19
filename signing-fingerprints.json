@@ -1,202 +1,234 @@
 {
-  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
-  "version": 7,
-  "updated": "2026-12-20",
-  "apps": {
-    "com.aladdinadv.wird": {
-      "app": "وِرد WIRD",
-      "repo": "wird-releases",
-      "visibility": "public",
-      "sha256": "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": [
-        "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
-      ]
-    },
-    "app.riwaq.media": {
-      "app": "رِواق RIWAQ",
-      "repo": "riwaq-releases",
-      "visibility": "public",
-      "sha256": "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": [
-        "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3"
-      ]
-    },
-    "com.aladdinadv.expensemanager": {
-      "app": "مِصراف MISRAF",
-      "repo": "expense-manager-android",
-      "visibility": "private",
-      "sha256": "21621280660cb49b79499228adf94e3ae65d803ddf9ed07ecad324e2a137f1e3",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": []
-    },
-    "com.aladdinadv.daleel": {
-      "app": "دَلِيل DALEEL",
-      "repo": "daleel-releases",
-      "visibility": "public",
-      "sha256": "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469",
-      "key_state": "release",
-      "notes": "المفتاح القديم 8033fc6c ضاع — أي نسخة قبله تحتاج مسح",
-      "sha256_history": [
-        "8033fc6c259a3c00154e7f606651c752b5569aac7282407c317d8a6c96ddbd48",
-        "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469"
-      ]
-    },
-    "com.aladdinadv.aicommunity": {
-      "app": "AI Community",
-      "repo": "ai-community-android",
-      "visibility": "private",
-      "sha256": "c8a47aefc75208ea72b68ed9fbafdfcddb903a807eb53b479a8a8f364213cdef",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": []
-    },
-    "com.aladdinadv.storemanager": {
-      "app": "متجري MATGARY",
-      "repo": "matgary-android",
-      "visibility": "private",
-      "sha256": "6b424b27b8eb142ec9b3e1737cd66adfc13b6c0d85883a2d4decefc48accefd8",
-      "key_state": "release",
-      "notes": "٤٣ نسخة بمفتاح واحد",
-      "sha256_history": []
-    },
-    "com.aladdinadv.ideora": {
-      "app": "فكرة IDEORA",
-      "repo": "IDEORA",
-      "visibility": "private",
-      "sha256": "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": [
-        "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3"
-      ]
-    },
-    "com.nexcall.app": {
-      "app": "NEXCALL",
-      "repo": "nexcall",
-      "visibility": "private",
-      "sha256": "fdac361f07f0f3a301efe082cb73bed77755584ae2f645d6207f2b1f07f3f125",
-      "key_state": "release",
-      "notes": "كان debuggable لحد vc114؛ vc115 اتصلح",
-      "sha256_history": []
-    },
-    "com.aladdinadv.farmworld": {
-      "app": "مزرعتي Farm World",
-      "repo": "farmworld-releases",
-      "visibility": "public",
-      "sha256": "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95",
-      "key_state": "release",
-      "notes": "٢٢ نسخة release + ٣٤ نسخة debug (363efb2b) — المفتاح اتخلط تاريخيًا",
-      "sha256_history": [
-        "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
-        "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95"
-      ]
-    },
-    "com.fleetcontrol.ai": {
-      "app": "عربيتي Arabyti",
-      "repo": "arabyti-releases",
-      "visibility": "public",
-      "sha256": "bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e",
-      "key_state": "release",
-      "notes": "٣٩ نسخة بمفتاح واحد",
-      "sha256_history": []
-    },
-    "com.aladdinadv.pharmacy": {
-      "app": "صيدليتي Saydalyaty",
-      "repo": "saydalyaty-releases",
-      "visibility": "public",
-      "sha256": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
-      "key_state": "release",
-      "notes": "المفتاح القديم 397b4d4f لحد v0.4.21 (54 إصدار) — أي نسخة عليه تحتاج مسح. من v0.4.22 (68 إصدار) بالختم الحالي. لينك التنزيل saydalyaty-releases (عام)؛ pharmacy-releases خاص ومهجور.",
-      "sha256_history": [
-        "397b4d4f483bc4561f4a5374a669b7a5ffab32c875a9625ffb10d2c8ddf9571e",
-        "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91"
-      ]
-    },
-    "com.aladdinadv.wirdads": {
-      "app": "إعلانات علاء الدين",
-      "repo": "aladdin-ads-releases",
-      "visibility": "public",
-      "sha256": "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
-      "key_state": "release",
-      "notes": "مسجّل على مفتاح وِرد بقرار 2026-12-20 — التطبيق غير موزّع؛ ينتقل لمفتاحه الخاص عند أول إعادة بناء",
-      "sha256_history": [
-        "ddad110824de18b1b1a02f62a80c343bb463cf002e7ca73399aae8b4af3f67d4",
-        "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
-      ]
-    },
-    "com.aladdinadv.taf3eel": {
-      "app": "التفعيل",
-      "repo": "taf3eel-android",
-      "visibility": "private",
-      "sha256": "13b420757ce7295b57e567b9ec1c55ef999c8a54e13f41faab7e35b92af57f74",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": []
-    },
-    "com.aladdinadv.archive": {
-      "app": "أرشيف علاء الدين",
-      "repo": "aladdin-archive",
-      "visibility": "private",
-      "sha256": "3f9a2b20ad175539775fadb091fa95be8c02f6bf1ee5001f4a382125e824120d",
-      "key_state": "release",
-      "notes": "ريبو أرشيف (نسخ احتياطية مختلطة: WIRD + debug + OMEGA) — مش قناة نشر.",
-      "sha256_history": [
-        "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
-        "36eb32815b1eba9a146c424b0a5fd71864e625ab8a94594efffa17f8b3e5daa7",
-        "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5",
-        "4c6b7c61a8af16102424da08eb960183facba7489b799b7b03b29d8431b3056a"
-      ]
-    },
-    "com.abdoalaa.newzylife": {
-      "app": "نيو زي New Z Life",
-      "repo": "newzy-releases",
-      "visibility": "public",
-      "sha256": "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6",
-      "key_state": "release",
-      "notes": "خطر: vc131→vc135 اسم حزمتهم com.godot.game — مرفوضة",
-      "sha256_history": [
-        "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6"
-      ]
-    },
-    "com.aladdinadv.qahwetmasryeen": {
-      "app": "قهوة المصريين",
-      "repo": "qahwa-releases",
-      "visibility": "public",
-      "sha256": "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a",
-      "key_state": "release",
-      "notes": "",
-      "sha256_history": [
-        "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a"
-      ]
-    },
-    "com.omegaai.app": {
-      "app": "OMEGA AI",
-      "repo": "omega-releases",
-      "visibility": "public",
-      "sha256": "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a",
-      "key_state": "release",
-      "notes": "الختم ده من الـAPKs المنشورة نفسها (vc25 · vc28 · vc29) — التلاتة بنفس المفتاح. المفتاح القديم ضاع واتجدد 17 ديسمبر.",
-      "sha256_history": [
-        "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a"
-      ]
-    }
+ "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
+ "version": 8,
+ "updated": "2026-12-20",
+ "apps": {
+  "com.aladdinadv.wird": {
+   "app": "وِرد WIRD",
+   "repo": "wird-releases",
+   "visibility": "public",
+   "sha256": "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [
+    "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
+   ],
+   "has_tests": false
   },
-  "repo_verified_at": "2026-12-20",
-  "_repos_note": "أسماء الريبوهات اتأكدت من الحساب نفسه (AbdoAlaa2025) في 2026-12-20 — taf3eel الصحيح taf3eel-android",
-  "_debug_certs": [
+  "app.riwaq.media": {
+   "app": "رِواق RIWAQ",
+   "repo": "riwaq-releases",
+   "visibility": "public",
+   "sha256": "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [
+    "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3"
+   ],
+   "has_tests": false
+  },
+  "com.aladdinadv.expensemanager": {
+   "app": "مِصراف MISRAF",
+   "repo": "expense-manager-android",
+   "visibility": "private",
+   "sha256": "21621280660cb49b79499228adf94e3ae65d803ddf9ed07ecad324e2a137f1e3",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [],
+   "has_tests": true
+  },
+  "com.aladdinadv.daleel": {
+   "app": "دَلِيل DALEEL",
+   "repo": "daleel-releases",
+   "visibility": "public",
+   "sha256": "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469",
+   "key_state": "release",
+   "notes": "المفتاح القديم 8033fc6c ضاع — أي نسخة قبله تحتاج مسح",
+   "sha256_history": [
+    "8033fc6c259a3c00154e7f606651c752b5569aac7282407c317d8a6c96ddbd48",
+    "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469"
+   ],
+   "has_tests": false
+  },
+  "com.aladdinadv.aicommunity": {
+   "app": "AI Community",
+   "repo": "ai-community-android",
+   "visibility": "private",
+   "sha256": "c8a47aefc75208ea72b68ed9fbafdfcddb903a807eb53b479a8a8f364213cdef",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [],
+   "has_tests": true
+  },
+  "com.aladdinadv.storemanager": {
+   "app": "متجري MATGARY",
+   "repo": "matgary-android",
+   "visibility": "private",
+   "sha256": "6b424b27b8eb142ec9b3e1737cd66adfc13b6c0d85883a2d4decefc48accefd8",
+   "key_state": "release",
+   "notes": "٤٣ نسخة بمفتاح واحد",
+   "sha256_history": [],
+   "has_tests": true
+  },
+  "com.aladdinadv.ideora": {
+   "app": "فكرة IDEORA",
+   "repo": "IDEORA",
+   "visibility": "private",
+   "sha256": "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [
+    "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3"
+   ],
+   "has_tests": true
+  },
+  "com.nexcall.app": {
+   "app": "NEXCALL",
+   "repo": "nexcall",
+   "visibility": "private",
+   "sha256": "fdac361f07f0f3a301efe082cb73bed77755584ae2f645d6207f2b1f07f3f125",
+   "key_state": "release",
+   "notes": "كان debuggable لحد vc114؛ vc115 اتصلح",
+   "sha256_history": [],
+   "has_tests": true
+  },
+  "com.aladdinadv.farmworld": {
+   "app": "مزرعتي Farm World",
+   "repo": "farmworld-releases",
+   "visibility": "public",
+   "sha256": "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95",
+   "key_state": "release",
+   "notes": "٢٢ نسخة release + ٣٤ نسخة debug (363efb2b) — المفتاح اتخلط تاريخيًا",
+   "sha256_history": [
     "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
+    "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95"
+   ],
+   "has_tests": false
+  },
+  "com.fleetcontrol.ai": {
+   "app": "عربيتي Arabyti",
+   "repo": "arabyti-releases",
+   "visibility": "public",
+   "sha256": "bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e",
+   "key_state": "release",
+   "notes": "٣٩ نسخة بمفتاح واحد",
+   "sha256_history": [],
+   "has_tests": false
+  },
+  "com.aladdinadv.pharmacy": {
+   "app": "صيدليتي Saydalyaty",
+   "repo": "saydalyaty-releases",
+   "visibility": "public",
+   "sha256": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
+   "key_state": "release",
+   "notes": "المفتاح القديم 397b4d4f لحد v0.4.21 (54 إصدار) — أي نسخة عليه تحتاج مسح. من v0.4.22 (68 إصدار) بالختم الحالي. لينك التنزيل saydalyaty-releases (عام)؛ pharmacy-releases خاص ومهجور.",
+   "sha256_history": [
+    "397b4d4f483bc4561f4a5374a669b7a5ffab32c875a9625ffb10d2c8ddf9571e",
+    "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91"
+   ],
+   "has_tests": false
+  },
+  "com.aladdinadv.wirdads": {
+   "app": "إعلانات علاء الدين",
+   "repo": "aladdin-ads-releases",
+   "visibility": "public",
+   "sha256": "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
+   "key_state": "release",
+   "notes": "مسجّل على مفتاح وِرد بقرار 2026-12-20 — التطبيق غير موزّع؛ ينتقل لمفتاحه الخاص عند أول إعادة بناء",
+   "sha256_history": [
+    "ddad110824de18b1b1a02f62a80c343bb463cf002e7ca73399aae8b4af3f67d4",
+    "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
+   ],
+   "has_tests": false
+  },
+  "com.aladdinadv.taf3eel": {
+   "app": "التفعيل",
+   "repo": "taf3eel-android",
+   "visibility": "private",
+   "sha256": "13b420757ce7295b57e567b9ec1c55ef999c8a54e13f41faab7e35b92af57f74",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [],
+   "has_tests": true
+  },
+  "com.aladdinadv.archive": {
+   "app": "أرشيف علاء الدين",
+   "repo": "aladdin-archive",
+   "visibility": "private",
+   "sha256": "3f9a2b20ad175539775fadb091fa95be8c02f6bf1ee5001f4a382125e824120d",
+   "key_state": "release",
+   "notes": "ريبو أرشيف (نسخ احتياطية مختلطة: WIRD + debug + OMEGA) — مش قناة نشر.",
+   "sha256_history": [
+    "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
     "36eb32815b1eba9a146c424b0a5fd71864e625ab8a94594efffa17f8b3e5daa7",
-    "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5"
-  ],
-  "_history_note": "sha256_history = كل ختم اتنشر فعلًا لنفس التطبيق، من الأقدم للأحدث (اتحسب من الأصول المنشورة نفسها 2026-12-20). الحارس بيقبل sha256 بس؛ أي ختم تاني في التاريخ بيترفض برسالة «ختم قديم».",
-  "_publish_policy": {
-    "tests_proof_required": true,
-    "rule": "أي رفع لازم ييجي معاه test-proof.json فيه tests_rc=0 وtests_cmd. tools/publish_apk.sh بيرفض من غيرهم، وsigning-guard.yml بيرجّع الإصدار draft لو الإثبات ناقص أو tests_rc مش صفر.",
-    "build_scripts": "أي سكربت بناء لازم يوقف عند أول فشل: set -euo pipefail أو exit 1 صريح بعد التستات. ممنوع || true أو continue-on-error بعد تستات."
+    "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5",
+    "4c6b7c61a8af16102424da08eb960183facba7489b799b7b03b29d8431b3056a"
+   ],
+   "has_tests": false
+  },
+  "com.abdoalaa.newzylife": {
+   "app": "نيو زي New Z Life",
+   "repo": "newzy-releases",
+   "visibility": "public",
+   "sha256": "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6",
+   "key_state": "release",
+   "notes": "خطر: vc131→vc135 اسم حزمتهم com.godot.game — مرفوضة",
+   "sha256_history": [
+    "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6"
+   ],
+   "has_tests": false
+  },
+  "com.aladdinadv.qahwetmasryeen": {
+   "app": "قهوة المصريين",
+   "repo": "qahwa-releases",
+   "visibility": "public",
+   "sha256": "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [
+    "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a"
+   ],
+   "has_tests": false
+  },
+  "com.omegaai.app": {
+   "app": "OMEGA AI",
+   "repo": "omega-releases",
+   "visibility": "public",
+   "sha256": "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a",
+   "key_state": "release",
+   "notes": "الختم ده من الـAPKs المنشورة نفسها (vc25 · vc28 · vc29) — التلاتة بنفس المفتاح. المفتاح القديم ضاع واتجدد 17 ديسمبر.",
+   "sha256_history": [
+    "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a"
+   ],
+   "has_tests": false
   }
+ },
+ "repo_verified_at": "2026-12-20",
+ "_repos_note": "أسماء الريبوهات اتأكدت من الحساب نفسه (AbdoAlaa2025) في 2026-12-20 — taf3eel الصحيح taf3eel-android",
+ "_debug_certs": [
+  "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
+  "36eb32815b1eba9a146c424b0a5fd71864e625ab8a94594efffa17f8b3e5daa7",
+  "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5"
+ ],
+ "_history_note": "sha256_history = كل ختم اتنشر فعلًا لنفس التطبيق، من الأقدم للأحدث (اتحسب من الأصول المنشورة نفسها 2026-12-20). الحارس بيقبل sha256 بس؛ أي ختم تاني في التاريخ بيترفض برسالة «ختم قديم».",
+ "_publish_policy": {
+  "rule": "أي رفع من غير إثبات تستات متحقق منه من GitHub = draft. الملف المكتوب بالإيد مش دليل.",
+  "test_proof": {
+   "required_fields": [
+    "run_id",
+    "commit_sha",
+    "repo",
+    "workflow_name"
+   ],
+   "verified_by": "signing_guard.py --require-proof (GitHub Actions API)",
+   "checks": [
+    "run conclusion=success",
+    "head_sha == commit_sha",
+    "run name == workflow_name",
+    "successful step containing test if has_tests=true, else build/smoke/emulator"
+   ]
+  },
+  "local_publish": "tools/publish_apk.sh derives run_id from GitHub for HEAD — not typed by the user",
+  "no_proof": "blocked — release reverted to draft"
+ }
 }
