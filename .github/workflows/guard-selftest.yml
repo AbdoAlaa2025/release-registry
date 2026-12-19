@@ -1,0 +1,90 @@
+name: guard-selftest
+
+# اختبار حقيقي للحارس على APK منشور فعلًا:
+#   A) السجل الصح        → يعدّي
+#   B) ختم غلط           → يفشل ويطبع الختمين
+#   C) حزمة مش مسجّلة    → يفشل (نفس حالة com.godot.game في نيو زي)
+#   D) النشر بختم غلط    → publish_apk.sh يفشل قبل أي رفع، ومفيش إصدار بيتعمل
+#   E) النشر بالسجل الصح → يرفع فعلًا (وبعدها الإصدار التجريبي بيتشال)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/**"
+      - "signing-fingerprints.json"
+      - ".github/workflows/guard-selftest.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SAMPLE_URL: https://github.com/AbdoAlaa2025/qahwa-releases/releases/download/v0.7.3/qahwa-0.7.3.apk
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: نزّل عيّنة APK منشورة
+        run: |
+          set -euo pipefail
+          curl -fsSL "$SAMPLE_URL" -o /tmp/sample.apk
+          ls -l /tmp/sample.apk
+          cp signing-fingerprints.json /tmp/real.json
+          jq '.apps["com.aladdinadv.qahwetmasryeen"].sha256 = "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"' /tmp/real.json > /tmp/wrong.json
+          jq 'del(.apps["com.aladdinadv.qahwetmasryeen"])' /tmp/real.json > /tmp/unregistered.json
+          jq -r '.apps | length' /tmp/wrong.json /tmp/unregistered.json
+
+      - name: A — السجل الصح لازم يعدّي
+        run: |
+          set -euo pipefail
+          python3 tools/signing_guard.py --apk /tmp/sample.apk --registry /tmp/real.json | tee /tmp/a.txt
+          grep -q '"ok": true' /tmp/a.txt
+          echo "A OK — الحارس قبل الـAPK الصح"
+
+      - name: B — ختم غلط لازم يفشل
+        run: |
+          set -euo pipefail
+          if python3 tools/signing_guard.py --apk /tmp/sample.apk --registry /tmp/wrong.json > /tmp/b.txt 2>&1; then
+            echo "::error::الحارس عدّى ختم غلط — الاختبار فشل"; cat /tmp/b.txt; exit 1
+          fi
+          cat /tmp/b.txt
+          grep -q 'الختم غلط' /tmp/b.txt
+          echo "B OK — الحارس رفض الختم الغلط"
+
+      - name: C — حزمة مش مسجّلة لازم تفشل
+        run: |
+          set -euo pipefail
+          if python3 tools/signing_guard.py --apk /tmp/sample.apk --registry /tmp/unregistered.json > /tmp/c.txt 2>&1; then
+            echo "::error::الحارس عدّى حزمة مش مسجّلة — الاختبار فشل"; cat /tmp/c.txt; exit 1
+          fi
+          cat /tmp/c.txt
+          grep -q 'مش مسجّلة' /tmp/c.txt
+          echo "C OK — نفس اللي هيمنع com.godot.game"
+
+      - name: D — النشر بختم غلط لازم يتوقف قبل الرفع
+        run: |
+          set -euo pipefail
+          TAG="guard-selftest-${GITHUB_RUN_NUMBER}-bad"
+          if REGISTRY_URL=file:///tmp/wrong.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" > /tmp/d.txt 2>&1; then
+            echo "::error::publish_apk.sh رفع رغم الختم الغلط"; cat /tmp/d.txt; exit 1
+          fi
+          cat /tmp/d.txt
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::اتعمل إصدار رغم فشل الحارس"; exit 1
+          fi
+          echo "D OK — الحارس وقف الرفع، ومفيش إصدار $TAG اتعمل"
+
+      - name: E — النشر بالسجل الصح لازم يشتغل
+        run: |
+          set -euo pipefail
+          TAG="guard-selftest-${GITHUB_RUN_NUMBER}-good"
+          REGISTRY_URL=file:///tmp/real.json tools/publish_apk.sh /tmp/sample.apk "$TAG" "$GITHUB_REPOSITORY" | tee /tmp/e.txt
+          n=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')
+          echo "assets=$n"
+          [ "$n" = "1" ]
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          echo "E OK — النشر اشتغل بالسجل الصح والإصدار التجريبي اتشال"
+
