@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 8,
+ "version": 9,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -13,7 +13,8 @@
    "sha256_history": [
     "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
    ],
-   "has_tests": false
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "app.riwaq.media": {
    "app": "رِواق RIWAQ",
@@ -25,7 +26,8 @@
    "sha256_history": [
     "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3"
    ],
-   "has_tests": false
+   "has_tests": false,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.expensemanager": {
    "app": "مِصراف MISRAF",
@@ -35,7 +37,8 @@
    "key_state": "release",
    "notes": "",
    "sha256_history": [],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.daleel": {
    "app": "دَلِيل DALEEL",
@@ -48,7 +51,8 @@
     "8033fc6c259a3c00154e7f606651c752b5569aac7282407c317d8a6c96ddbd48",
     "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.aicommunity": {
    "app": "AI Community",
@@ -58,7 +62,8 @@
    "key_state": "release",
    "notes": "",
    "sha256_history": [],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.storemanager": {
    "app": "متجري MATGARY",
@@ -68,7 +73,8 @@
    "key_state": "release",
    "notes": "٤٣ نسخة بمفتاح واحد",
    "sha256_history": [],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.ideora": {
    "app": "فكرة IDEORA",
@@ -80,7 +86,8 @@
    "sha256_history": [
     "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3"
    ],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.nexcall.app": {
    "app": "NEXCALL",
@@ -90,7 +97,8 @@
    "key_state": "release",
    "notes": "كان debuggable لحد vc114؛ vc115 اتصلح",
    "sha256_history": [],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.farmworld": {
    "app": "مزرعتي Farm World",
@@ -103,7 +111,8 @@
     "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
     "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.fleetcontrol.ai": {
    "app": "عربيتي Arabyti",
@@ -113,7 +122,8 @@
    "key_state": "release",
    "notes": "٣٩ نسخة بمفتاح واحد",
    "sha256_history": [],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.pharmacy": {
    "app": "صيدليتي Saydalyaty",
@@ -126,7 +136,8 @@
     "397b4d4f483bc4561f4a5374a669b7a5ffab32c875a9625ffb10d2c8ddf9571e",
     "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.wirdads": {
    "app": "إعلانات علاء الدين",
@@ -139,7 +150,8 @@
     "ddad110824de18b1b1a02f62a80c343bb463cf002e7ca73399aae8b4af3f67d4",
     "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
    ],
-   "has_tests": false
+   "has_tests": false,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.taf3eel": {
    "app": "التفعيل",
@@ -149,7 +161,8 @@
    "key_state": "release",
    "notes": "",
    "sha256_history": [],
-   "has_tests": true
+   "has_tests": true,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.archive": {
    "app": "أرشيف علاء الدين",
@@ -164,7 +177,8 @@
     "3a3b4b04cf5227727ea92643ebef61983601fe2cca01412f0ec279a68dfa4fc5",
     "4c6b7c61a8af16102424da08eb960183facba7489b799b7b03b29d8431b3056a"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.abdoalaa.newzylife": {
    "app": "نيو زي New Z Life",
@@ -176,7 +190,8 @@
    "sha256_history": [
     "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.aladdinadv.qahwetmasryeen": {
    "app": "قهوة المصريين",
@@ -188,7 +203,8 @@
    "sha256_history": [
     "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   },
   "com.omegaai.app": {
    "app": "OMEGA AI",
@@ -200,7 +216,8 @@
    "sha256_history": [
     "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a"
    ],
-   "has_tests": false
+   "has_tests": null,
+   "proof_mode": "run-only"
   }
  },
  "repo_verified_at": "2026-12-20",
@@ -212,23 +229,27 @@
  ],
  "_history_note": "sha256_history = كل ختم اتنشر فعلًا لنفس التطبيق، من الأقدم للأحدث (اتحسب من الأصول المنشورة نفسها 2026-12-20). الحارس بيقبل sha256 بس؛ أي ختم تاني في التاريخ بيترفض برسالة «ختم قديم».",
  "_publish_policy": {
-  "rule": "أي رفع من غير إثبات تستات متحقق منه من GitHub = draft. الملف المكتوب بالإيد مش دليل.",
-  "test_proof": {
-   "required_fields": [
-    "run_id",
-    "commit_sha",
-    "repo",
-    "workflow_name"
-   ],
-   "verified_by": "signing_guard.py --require-proof (GitHub Actions API)",
-   "checks": [
-    "run conclusion=success",
-    "head_sha == commit_sha",
-    "run name == workflow_name",
-    "successful step containing test if has_tests=true, else build/smoke/emulator"
-   ]
-  },
-  "local_publish": "tools/publish_apk.sh derives run_id from GitHub for HEAD — not typed by the user",
-  "no_proof": "blocked — release reverted to draft"
+  "proof_mode": "run-only",
+  "run_only_since": "2026-12-20",
+  "run_only_reason": "no CI minutes / local builds",
+  "rule": "أي رفع من غير إثبات متحقق من GitHub = draft. الملف المكتوب بالإيد مش دليل.",
+  "verified_by": "tools/signing_guard.py --require-proof",
+  "checks_run_only": [
+   "run_id موجود و conclusion=success على نفس commit_sha",
+   "اسم الـworkflow مطابق",
+   "اللوج الكامل بينزل ويتقرا",
+   "عدد التستات من اللوج نفسه، والإثبات لازم يطابق الرقم",
+   "صفر تستات = رفض (إلا تطبيق مسجّل has_tests:false فالدليل لوج البناء/التثبيت)",
+   "صفر علامات فشل في اللوج",
+   "وسائط التست = وسائط البناء (Release/Debug)",
+   "بصمة sha256 في الإثبات = بصمة الملف المرفوع",
+   "test_rc_scan عدّى على كل سكربتات البناء",
+   "التوقيع مطابق للسجل المركزي"
+  ],
+  "checks_artifact_mode": [
+   "كل اللي فوق",
+   "والبصمة كمان لازم تبقى موجودة جوه artifacts الـrun نفسه"
+  ],
+  "switch_back": "لما البناء ينتقل للـCI أو الدقايق ترجع: proof_mode = artifact"
  }
 }
