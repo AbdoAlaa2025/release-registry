@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 18,
+ "version": 19,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -111,8 +111,9 @@
     "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
     "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95"
    ],
-   "has_tests": null,
-   "proof_mode": "local"
+   "has_tests": true,
+   "proof_mode": "local",
+   "has_tests_source": "مزرعتي: 205 تست (وكيل البناء، 2026-12-20)"
   },
   "com.fleetcontrol.ai": {
    "app": "عربيتي Arabyti",
@@ -268,6 +269,7 @@
   },
   "has_tests_update": "أي إثبات فيه tests_count > 0 بيحدّث has_tests لـtrue — المراجعة اليومية بتقول عليه، والتحويل مكتوب هنا",
   "test_count_rule": "لو اللوج فيه سطر ملخّص صريح (SUMMARY / Total tests / Tests run / Ran N tests / N tests completed) رقمه هو الرقم. غير كده بيجمع أعداد السطور. مفيش رقم = صفر = رفض.",
-  "log_url_rule": "اللوج لازم يكون على لينك عام مستقل عن الإصدار — أصل جوه إصدار draft مش بينزل من غير توكن."
+  "log_url_rule": "اللوج لازم يكون على لينك عام مستقل عن الإصدار — أصل جوه إصدار draft مش بينزل من غير توكن.",
+  "identity_rule": "سلسلة تدوير: الهوية = آخر عنصر في proof-of-rotation. أصل debug مسموح، آخر عنصر debug مرفوض. مفيش سلسلة: الموقّع الوحيد لازم يطابق السجل وأي debug مرفوض."
  }
 }
