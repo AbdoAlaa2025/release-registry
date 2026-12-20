@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 16,
+ "version": 17,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -266,6 +266,8 @@
    "workflow": "proof-audit.yml — يوميًا من main، قراءة فقط",
    "rule": "مفيش أي كتابة: مفيش تحويل إصدار لـdraft من المراجعة. التحويل بيحصل في بوابة النشر بس."
   },
-  "has_tests_update": "أي إثبات فيه tests_count > 0 بيحدّث has_tests لـtrue — المراجعة اليومية بتقول عليه، والتحويل مكتوب هنا"
+  "has_tests_update": "أي إثبات فيه tests_count > 0 بيحدّث has_tests لـtrue — المراجعة اليومية بتقول عليه، والتحويل مكتوب هنا",
+  "test_count_rule": "العدّاد بيقرا أي صيغة عدّ معروفة في اللوج (tests/passed/collected/Ran/checks/assertions)، بياخد رقم واحد لكل سطر ويجمع السطور. مفيش رقم = صفر = رفض.",
+  "log_url_rule": "اللوج لازم يكون على لينك عام مستقل عن الإصدار — أصل جوه إصدار draft مش بينزل من غير توكن."
  }
 }
