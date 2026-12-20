@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 26,
+ "version": 27,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -315,6 +315,20 @@
     "لو فيه سلسلة: أول عنصر فيها = شهادة المنشور السابق"
    ],
    "why": "سجل الختم لوحده مش كفاية — صيدليتي 0.4.96 عدّى البوابة والجهاز رفض يركّبه: الحزمة الحالية على الجهاز موقّعة بمفتاح قديم"
+  },
+  "proof_fields": {
+   "log_url": "الاسم الأساسي للوج العام (tests_log مقبول كاسم بديل)",
+   "local_required": [
+    "mode: local",
+    "local_build: true",
+    "local_build_reason",
+    "log_url (أو tests_log)",
+    "apk_sha256",
+    "build_cmd",
+    "dirty_files: []",
+    "tests_count"
+   ],
+   "note": "الوضع الافتراضي بيتقرا من _publish_policy.proof_mode لو الإثبات مش كاتب mode — مش ci افتراضي"
   }
  },
  "_key_changes": {
