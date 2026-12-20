@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 12,
+ "version": 13,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
