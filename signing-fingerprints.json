@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 15,
+ "version": 16,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -136,8 +136,9 @@
     "397b4d4f483bc4561f4a5374a669b7a5ffab32c875a9625ffb10d2c8ddf9571e",
     "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91"
    ],
-   "has_tests": null,
-   "proof_mode": "local"
+   "has_tests": true,
+   "proof_mode": "local",
+   "has_tests_source": "إثبات v0.4.95: 49 تست من اللوج (2026-12-20)"
   },
   "com.aladdinadv.wirdads": {
    "app": "إعلانات علاء الدين",
@@ -264,6 +265,7 @@
   "audit": {
    "workflow": "proof-audit.yml — يوميًا من main، قراءة فقط",
    "rule": "مفيش أي كتابة: مفيش تحويل إصدار لـdraft من المراجعة. التحويل بيحصل في بوابة النشر بس."
-  }
+  },
+  "has_tests_update": "أي إثبات فيه tests_count > 0 بيحدّث has_tests لـtrue — المراجعة اليومية بتقول عليه، والتحويل مكتوب هنا"
  }
 }
