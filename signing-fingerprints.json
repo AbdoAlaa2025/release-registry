@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 25,
+ "version": 26,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -187,7 +187,7 @@
    "visibility": "private",
    "sha256": "3f9a2b20ad175539775fadb091fa95be8c02f6bf1ee5001f4a382125e824120d",
    "key_state": "release",
-   "notes": "ريبو أرشيف (نسخ احتياطية مختلطة: WIRD + debug + OMEGA) — مش قناة نشر.",
+   "notes": "مفيش أي APK للأرشيف منشور في aladdin-archive — الإصدار الوحيد اللي فيه APK (apps-old) جواه نسخ وِرد وOMEGA بس، مفيش ولا ملف بحزمة com.aladdinadv.archive. الختم 3f9a2b20 مسجّل من غير ملف منشور يثبته: أول نشر للأرشيف لازم يتأكد من الختم الحقيقي من الـAPK نفسه، ومينفعش يتحط 79d0b52d (ده ختم وِرد).",
    "sha256_history": [
     "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4",
     "36eb32815b1eba9a146c424b0a5fd71864e625ab8a94594efffa17f8b3e5daa7",
@@ -196,7 +196,9 @@
    ],
    "has_tests": null,
    "proof_mode": "local",
-   "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
+   "has_tests_source": "مش شايفين السورس — مش بنقول لأ",
+   "no_published_apk": true,
+   "sha256_verified": false
   },
   "com.abdoalaa.newzylife": {
    "app": "نيو زي New Z Life",
@@ -321,7 +323,9 @@
    "to": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
    "lineage": false,
    "at": "v0.4.22",
-   "note": "المفتاح اتغيّر بدون سلسلة تدوير، وكل إصدارات 0.4.22+ مالهاش بلوك v3 — أي جهاز عليه نسخة ≤ v0.4.21 مش هيتحدّث غير بعد إزالة التطبيق (بيانات المستخدم تضيع)"
+   "note": "المفتاح اتغيّر بدون سلسلة تدوير، وكل إصدارات 0.4.22+ مالهاش بلوك v3 — أي جهاز عليه نسخة ≤ v0.4.21 مش هيتحدّث غير بعد إزالة التطبيق (بيانات المستخدم تضيع)",
+   "old_key_lost": true,
+   "old_key_lost_note": "مفتاح 397b4d4f القديم ضاع مع reset للساندبوكس 2026-12-14 — مفيش إصدار جسر ومفيش سلسلة تدوير ممكنة؛ الطريق الوحيد للنسخ اللي على المفتاح القديم = إزالة وتثبيت."
   },
   "com.aladdinadv.farmworld": {
    "from": "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
