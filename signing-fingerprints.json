@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 27,
+ "version": 28,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -347,6 +347,15 @@
    "lineage": true,
    "at": "v0.7.4",
    "note": "سلسلة تدوير موجودة في الإصدارات من v0.9.8-vc43 — بتتركب فوق النسخة القديمة على أندرويد 13+ فقط"
+  },
+  "com.aladdinadv.daleel": {
+   "from": "8033fc6c259a3c00154e7f606651c752b5569aac7282407c317d8a6c96ddbd48",
+   "to": "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469",
+   "lineage": false,
+   "at": "بين 1.0.27 (vc 28) و1.0.34 (vc 37)",
+   "verified": "فحص الملفات: 1.0.27 (vc28) = 8033fc6c · 1.0.34 (vc37) و1.0.50 (vc53) و1.0.75 (vc78) و1.0.85 (vc88) و1.0.87 (vc90) و1.0.88 (vc91) و1.0.89 (vc92) = d04014ae. مفيش lineage في أي ملف (v2=v3).",
+   "old_key_lost": true,
+   "note": "التغيير قديم ومش بين آخر نسختين: 1.0.88 و1.0.89 الاتنين d04014ae والسجل صح. اللي على ≤1.0.27 (المفتاح القديم الضايع) لازم يشيل التطبيق."
   }
  }
 }
