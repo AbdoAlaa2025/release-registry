@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 11,
+ "version": 12,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -250,6 +250,15 @@
    "خطوة test (أو build لو has_tests:false) ناجحة",
    "بصمة الـAPK موجودة جوه artifacts الـrun نفسه"
   ],
-  "switch_back": "لما البناء ينتقل للـCI: proof_mode = ci"
+  "switch_back": "لما البناء ينتقل للـCI: proof_mode = ci",
+  "failure_markers": [
+   "BUILD FAILED (بنية جملة جرادل)",
+   "Tests FAILED",
+   "سطر بيبدأ FAILED أو FAILURE: أو '1)'",
+   "rc=1",
+   "exit code 1",
+   "FAILURES!!!",
+   "وأي كلمة failure جوه نص سطر عادي مش علامة فشل"
+  ]
  }
 }
