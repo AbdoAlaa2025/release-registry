@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 22,
+ "version": 23,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -14,7 +14,8 @@
     "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
    ],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=0 proof=None"
   },
   "app.riwaq.media": {
    "app": "رِواق RIWAQ",
@@ -27,7 +28,8 @@
     "24c319267572775986cd58bb46efd28fb1d5ae32bf402cc3546599b211026de3"
    ],
    "has_tests": false,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مفيش مجلد تستات ومفيش إثبات — التطبيق مفيهوش تستات (فالدليل لوج بناء/تثبيت)"
   },
   "com.aladdinadv.expensemanager": {
    "app": "مِصراف MISRAF",
@@ -38,7 +40,8 @@
    "notes": "",
    "sha256_history": [],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=91 proof=None"
   },
   "com.aladdinadv.daleel": {
    "app": "دَلِيل DALEEL",
@@ -52,7 +55,8 @@
     "d04014ae886cdad70fdda98b21a529daea1b22ff58a4e149c8db43a006423469"
    ],
    "has_tests": null,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
   },
   "com.aladdinadv.aicommunity": {
    "app": "AI Community",
@@ -63,7 +67,8 @@
    "notes": "",
    "sha256_history": [],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=24 proof=None"
   },
   "com.aladdinadv.storemanager": {
    "app": "متجري MATGARY",
@@ -74,7 +79,8 @@
    "notes": "٤٣ نسخة بمفتاح واحد",
    "sha256_history": [],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=39 proof=None"
   },
   "com.aladdinadv.ideora": {
    "app": "فكرة IDEORA",
@@ -87,7 +93,8 @@
     "033a4ea8d2d66766396891ae8c1edb167e4f38b2dd4a29dcb4bb2bf44df62ab3"
    ],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=53 proof=None"
   },
   "com.nexcall.app": {
    "app": "NEXCALL",
@@ -98,7 +105,8 @@
    "notes": "كان debuggable لحد vc114؛ vc115 اتصلح",
    "sha256_history": [],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=7 proof=None"
   },
   "com.aladdinadv.farmworld": {
    "app": "مزرعتي Farm World",
@@ -123,8 +131,9 @@
    "key_state": "release",
    "notes": "٣٩ نسخة بمفتاح واحد",
    "sha256_history": [],
-   "has_tests": null,
-   "proof_mode": "local"
+   "has_tests": true,
+   "proof_mode": "local",
+   "has_tests_source": "66 تست + ci/test-log-0.3.48 في arabyti-releases"
   },
   "com.aladdinadv.pharmacy": {
    "app": "صيدليتي Saydalyaty",
@@ -153,7 +162,8 @@
     "79d0b52d073eb9c5a85ab5e35025cfd8c8efe4ccde5f1712a42fd04416a1d2d4"
    ],
    "has_tests": false,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مفيش مجلد تستات ومفيش إثبات — التطبيق مفيهوش تستات (فالدليل لوج بناء/تثبيت)"
   },
   "com.aladdinadv.taf3eel": {
    "app": "التفعيل",
@@ -164,7 +174,8 @@
    "notes": "",
    "sha256_history": [],
    "has_tests": true,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=3 proof=None"
   },
   "com.aladdinadv.archive": {
    "app": "أرشيف علاء الدين",
@@ -180,7 +191,8 @@
     "4c6b7c61a8af16102424da08eb960183facba7489b799b7b03b29d8431b3056a"
    ],
    "has_tests": null,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
   },
   "com.abdoalaa.newzylife": {
    "app": "نيو زي New Z Life",
@@ -193,7 +205,8 @@
     "05a52f05de8e9c1ea1cd035b7c9ed89a8d7119f0163a4fb4cde5efb2b593c9d6"
    ],
    "has_tests": null,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
   },
   "com.aladdinadv.qahwetmasryeen": {
    "app": "قهوة المصريين",
@@ -205,8 +218,9 @@
    "sha256_history": [
     "65cfcaac09ef06f3db2449d01776aa79cbdd813533a75f893f41338149545d4a"
    ],
-   "has_tests": null,
-   "proof_mode": "local"
+   "has_tests": true,
+   "proof_mode": "local",
+   "has_tests_source": "إثبات v0.8.0: 972 check من اللوج"
   },
   "com.omegaai.app": {
    "app": "OMEGA AI",
@@ -219,7 +233,8 @@
     "789892a119f3c5263f29054d8998bd632a05decf63898f91e2028c3557ffb93a"
    ],
    "has_tests": null,
-   "proof_mode": "local"
+   "proof_mode": "local",
+   "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
   }
  },
  "repo_verified_at": "2026-12-20",
@@ -277,6 +292,11 @@
    "identity": "آخر عنصر في السلسلة",
    "structural_check": "موقّع v2 لازم يساوي أول عنصر في السلسلة",
    "known_gap": "التحقق التشفيري من توقيع الـproof-of-rotation نفسه مش متطبق — السلسلة بتتقرا وتتفحص بنيويًا، مش بتتحقق تشفيريًا"
+  },
+  "has_tests_semantics": {
+   "true": "عنده تستات — البوابة بتطلب خطوة تست ناجحة وعدد تستات > 0",
+   "false": "مؤكد إنه مالوش تستات — البوابة بتقبل لوج بناء/تثبيت بدل التستات",
+   "null": "مش معروف — البوابة بتطلب تستات (الأشد)، عشان مجهول ما يعديش من غير دليل"
   }
  }
 }
