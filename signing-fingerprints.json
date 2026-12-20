@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 28,
+ "version": 29,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -283,7 +283,12 @@
    "FAILURES!!!",
    "وأي كلمة failure جوه نص سطر عادي مش علامة فشل"
   ],
-  "workflow_ref": "الـworkflow بيتشغّل من main دايمًا (checkout ref=main + workflow_dispatch من main بعد النشر)",
+  "workflow_ref": {
+   "rule": "إصدارات release بتشتغل بالـworkflow الموجود في كوميت التاج، مش من main — تاج على كوميت قديم = حارس قديم يرجع الإصدار draft في صمت",
+   "enforced_by": "publish_apk.sh بيقارن blob sha لملف الحارس في كوميت الإصدار مع main ويرفض لو مختلف",
+   "alternative": "أو شغّل البوابة من main يدويًا: gh workflow run signing-guard.yml --ref main -f tag=TAG",
+   "seen": "newzy v0.9.95-vc139 (كوميت ef3cf50): الحارس اللي اشتغل نسخة قديمة 8555 بايت، وmain 11220 بايت"
+  },
   "audit": {
    "workflow": "proof-audit.yml — يوميًا من main، قراءة فقط",
    "rule": "مفيش أي كتابة: مفيش تحويل إصدار لـdraft من المراجعة. التحويل بيحصل في بوابة النشر بس."
