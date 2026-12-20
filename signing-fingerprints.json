@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 24,
+ "version": 25,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -302,6 +302,33 @@
    "false": "مؤكد إنه مالوش تستات — البوابة بتقبل لوج بناء/تثبيت بدل التستات",
    "null": "مش معروف — البوابة بتطلب تستات (الأشد)، عشان مجهول ما يعديش من غير دليل",
    "note": "الخطير هو false الغلط (بيسمح بلوج بناء لتطبيق عنده تستات). none الغلط بيوقف التطبيق على الفاضي — مش بيعدّيه."
+  },
+  "continuity": {
+   "script": "tools/check_continuity.py",
+   "when": "قبل الرفع (publish_apk.sh) وبعد النشر (signing-guard.yml) — أي فشل يوقف النشر ويرجّع الإصدار draft",
+   "checks": [
+    "applicationId زي ما هو",
+    "شهادة التوقيع زي ما هي، أو سلسلة تدوير توصل من شهادة المنشور السابق للجديدة",
+    "versionCode أكبر من المنشور السابق",
+    "لو فيه سلسلة: أول عنصر فيها = شهادة المنشور السابق"
+   ],
+   "why": "سجل الختم لوحده مش كفاية — صيدليتي 0.4.96 عدّى البوابة والجهاز رفض يركّبه: الحزمة الحالية على الجهاز موقّعة بمفتاح قديم"
+  }
+ },
+ "_key_changes": {
+  "com.aladdinadv.pharmacy": {
+   "from": "397b4d4f483bc4561f4a5374a669b7a5ffab32c875a9625ffb10b1d2c8ddf9571e",
+   "to": "843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91",
+   "lineage": false,
+   "at": "v0.4.22",
+   "note": "المفتاح اتغيّر بدون سلسلة تدوير، وكل إصدارات 0.4.22+ مالهاش بلوك v3 — أي جهاز عليه نسخة ≤ v0.4.21 مش هيتحدّث غير بعد إزالة التطبيق (بيانات المستخدم تضيع)"
+  },
+  "com.aladdinadv.farmworld": {
+   "from": "363efb2b0e60107a1050ab180a0507d2ba4435fdaafd524a48b5c3307c26a9b1",
+   "to": "81234680014119f75a59f0f73419c1902d604631951468e35d3d6c2d74f9ff95",
+   "lineage": true,
+   "at": "v0.7.4",
+   "note": "سلسلة تدوير موجودة في الإصدارات من v0.9.8-vc43 — بتتركب فوق النسخة القديمة على أندرويد 13+ فقط"
   }
  }
 }
