@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 20,
+ "version": 21,
  "updated": "2026-12-20",
  "apps": {
   "com.aladdinadv.wird": {
@@ -270,7 +270,7 @@
   "has_tests_update": "أي إثبات فيه tests_count > 0 بيحدّث has_tests لـtrue — المراجعة اليومية بتقول عليه، والتحويل مكتوب هنا",
   "test_count_rule": "لو اللوج فيه سطر ملخّص صريح (SUMMARY / Total tests / Tests run / Ran N tests / N tests completed) رقمه هو الرقم. غير كده بيجمع أعداد السطور. مفيش رقم = صفر = رفض.",
   "log_url_rule": "اللوج لازم يكون على لينك عام مستقل عن الإصدار — أصل جوه إصدار draft مش بينزل من غير توكن.",
-  "identity_rule": "سلسلة تدوير: الهوية = آخر عنصر في proof-of-rotation. أصل debug مسموح، آخر عنصر debug مرفوض. مفيش سلسلة: الموقّع الوحيد لازم يطابق السجل وأي debug مرفوض.",
+  "identity_rule": "الهوية = آخر عنصر في سلسلة التدوير أو موقّع v3. قاعدة debug على الهوية، مش على موقّع v2 (لازم يبقى المفتاح القديم في النسخة المدوّرة).",
   "block_ids": "0x7109871a = v2 · 0xf05368c0 = v3 · 0x1b93ad61 = v3.1 - lineage read from v3"
  }
 }
