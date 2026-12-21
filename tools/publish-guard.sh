@@ -1,13 +1,28 @@
 #!/usr/bin/env bash
 # publish-guard.sh — حارس نشر مشترك لكل التطبيقات. بيمنع «الحزمة خاطئة».
 #
-#   publish-guard.sh --apk app.apk --version-code 112 --version-name 1.0.109 \
-#                    [--version-json ./version.json] [--sha256 HEX] [--size BYTES] \
-#                    [--expect-cert SHA256] [--state ~/.local/state/publish-guard/state.json]
+# الاستخدام:
+#   ./publish-guard.sh --apk app.apk --version-code 112 --version-name 1.0.109 \
+#        --version-json ./version.json [--sha256 HEX] [--size BYTES] \
+#        [--expect-cert SHA256] [--state FILE]
 #
-# بيرفض (exit 1) لو: رقم النسخة أو اسمها مش مطابق · sha256 مختلف · الحجم مختلف ·
-# الـAPK مش موقّع · الشهادة اتغيرت عن آخر مرة اتشافت لنفس الحزمة · version.json مش مطابق.
-# سطر واحد بس بيتطبع: GUARD OK — … أو GUARD FAIL — <السبب>.
+#   --version-json  مسار محلي أو لينك. الأفضل تحطه على النسخة الجديدة قبل النشر.
+#   --expect-cert   بصمة SHA-256 للمفتاح. موصى بيها لكل تطبيق — بتمسك تغيير المفتاح
+#                   حتى لو ملف الحالة (~/.local/state/publish-guard/state.json) ضاع.
+#   --sha256/--size القيم المتوقعة من سجلك، لو عندك.
+#
+# أكواد الخروج:
+#   0 = عدّى (GUARD OK)
+#   1 = رفض حقيقي (النسخة/البصمة/التوقيع/version.json مش مطابق)
+#   2 = استخدام غلط (خيار ناقص أو غير معروف)
+#   3 = مشكلة بيئة — أدوات أندرويد مش موجودة (مش رفض للنسخة)
+#
+# لو aapt/apksigner مش في مسار قياسي:
+#   export ANDROID_BUILD_TOOLS_DIR=/path/to/android-sdk/build-tools/34.0.0
+#   (أو حدد ANDROID_HOME / ANDROID_SDK_ROOT للـSDK نفسه)
+# البحث بيدور في: $ANDROID_BUILD_TOOLS_DIR · $ANDROID_HOME · $ANDROID_SDK_ROOT ·
+#   $HOME/android-sdk · /downloads/*/android-sdk · /opt/android-sdk · /usr/local/android-sdk ·
+#   /workspace/*/sdk · /downloads/*/sdk · $HOME/Android/Sdk · $HOME/sdk · ثم PATH.
 set -uo pipefail
 
 APK=""; VC=""; VN=""; VJSON=""; WANT_SHA=""; WANT_SIZE=""; EXPECT_CERT=""
@@ -36,19 +51,24 @@ done
 find_tool() {
   local name="$1"
   if [ -n "${ANDROID_BUILD_TOOLS_DIR:-}" ] && [ -x "$ANDROID_BUILD_TOOLS_DIR/$name" ]; then echo "$ANDROID_BUILD_TOOLS_DIR/$name"; return; fi
-  for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /workspace/*/sdk /downloads/*/sdk "$HOME/Android/Sdk" "$HOME/sdk"; do
+  local roots=()
+  [ -n "${ANDROID_HOME:-}" ] && roots+=("$ANDROID_HOME")
+  [ -n "${ANDROID_SDK_ROOT:-}" ] && roots+=("$ANDROID_SDK_ROOT")
+  roots+=("$HOME/android-sdk" /downloads/*/android-sdk /opt/android-sdk /usr/local/android-sdk)
+  roots+=(/workspace/*/sdk /downloads/*/sdk "$HOME/Android/Sdk" "$HOME/sdk")
+  local root hit
+  for root in "${roots[@]}"; do
     [ -n "$root" ] && [ -d "$root/build-tools" ] || continue
-    local hit
     hit=$(ls -d "$root"/build-tools/*/"$name" 2>/dev/null | sort -V | tail -1)
     [ -n "$hit" ] && [ -x "$hit" ] && { echo "$hit"; return; }
   done
   command -v "$name" 2>/dev/null
 }
 AAPT=$(find_tool aapt); APKSIGNER=$(find_tool apksigner)
-[ -n "$AAPT" ] || { echo "GUARD FAIL — aapt مش موجود (حدد ANDROID_BUILD_TOOLS_DIR)"; exit 2; }
-[ -n "$APKSIGNER" ] || { echo "GUARD FAIL — apksigner مش موجود (حدد ANDROID_BUILD_TOOLS_DIR)"; exit 2; }
+[ -n "$AAPT" ] || { echo "GUARD ENV — مش لاقي aapt. حدد ANDROID_BUILD_TOOLS_DIR=/path/to/android-sdk/build-tools/<ver> (ده مش رفض للنسخة)"; exit 3; }
+[ -n "$APKSIGNER" ] || { echo "GUARD ENV — مش لاقي apksigner. حدد ANDROID_BUILD_TOOLS_DIR=/path/to/android-sdk/build-tools/<ver> (ده مش رفض للنسخة)"; exit 3; }
 
-BADGING=$("$AAPT" dump badging "$APK" 2>/dev/null) || { echo "GUARD FAIL — الملف مش APK صالح (aapt فشل)"; exit 1; }
+BADGING=$("$AAPT" dump badging "$APK" 2>/dev/null) || { echo "GUARD FAIL — الملف مش APK صالح (aapt فشل في قراءته)"; exit 1; }
 PKG=$(printf '%s\n' "$BADGING" | sed -nE "s/^package: name='([^']+)'.*/\1/p" | head -1)
 GOT_VC=$(printf '%s\n' "$BADGING" | sed -nE "s/.*versionCode='([0-9]+)'.*/\1/p" | head -1)
 GOT_VN=$(printf '%s\n' "$BADGING" | sed -nE "s/.*versionName='([^']+)'.*/\1/p" | head -1)
