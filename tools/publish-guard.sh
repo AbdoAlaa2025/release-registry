@@ -12,7 +12,7 @@
 #   --sha256/--size القيم المتوقعة من سجلك، لو عندك.
 #
 # أكواد الخروج:
-#   0 = عدّى (GUARD OK)
+#   0 = عدّى (GUARD OK) — البادئة للقراءة بس، القرار على كود الخروج
 #   1 = رفض حقيقي (النسخة/البصمة/التوقيع/version.json مش مطابق)
 #   2 = استخدام غلط (خيار ناقص أو غير معروف)
 #   3 = مشكلة بيئة — أدوات أندرويد مش موجودة (مش رفض للنسخة)
@@ -20,6 +20,7 @@
 # لو aapt/apksigner مش في مسار قياسي:
 #   export ANDROID_BUILD_TOOLS_DIR=/path/to/android-sdk/build-tools/34.0.0
 #   (أو حدد ANDROID_HOME / ANDROID_SDK_ROOT للـSDK نفسه)
+# اعتمد على كود الخروج؛ البادئة (OK/FAIL/USAGE/ENV) للقراءة بالعين بس.
 # البحث بيدور في: $ANDROID_BUILD_TOOLS_DIR · $ANDROID_HOME · $ANDROID_SDK_ROOT ·
 #   $HOME/android-sdk · /downloads/*/android-sdk · /opt/android-sdk · /usr/local/android-sdk ·
 #   /workspace/*/sdk · /downloads/*/sdk · $HOME/Android/Sdk · $HOME/sdk · ثم PATH.
@@ -28,7 +29,7 @@ set -uo pipefail
 APK=""; VC=""; VN=""; VJSON=""; WANT_SHA=""; WANT_SIZE=""; EXPECT_CERT=""
 STATE="${PUBLISH_GUARD_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/publish-guard/state.json}"
 
-usage() { echo "GUARD FAIL — استخدام ناقص: publish-guard.sh --apk FILE --version-code N --version-name V [--version-json PATH|URL] [--sha256 HEX] [--size BYTES] [--expect-cert HEX] [--state FILE]"; exit 2; }
+usage() { echo "GUARD USAGE — استخدام ناقص: publish-guard.sh --apk FILE --version-code N --version-name V [--version-json PATH|URL] [--sha256 HEX] [--size BYTES] [--expect-cert HEX] [--state FILE]"; exit 2; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -41,12 +42,12 @@ while [ $# -gt 0 ]; do
     --expect-cert) EXPECT_CERT="${2:-}"; shift 2 ;;
     --state) STATE="${2:-}"; shift 2 ;;
     -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
-    *) echo "GUARD FAIL — خيار غير معروف: $1"; exit 2 ;;
+    *) echo "GUARD USAGE — خيار غير معروف: $1"; exit 2 ;;
   esac
 done
 
 [ -n "$APK" ] && [ -n "$VC" ] && [ -n "$VN" ] || usage
-[ -f "$APK" ] || { echo "GUARD FAIL — مفيش ملف بالمسار: $APK"; exit 1; }
+[ -f "$APK" ] || { echo "GUARD USAGE — مفيش ملف بالمسار: $APK"; exit 2; }
 
 find_tool() {
   local name="$1"
@@ -54,11 +55,16 @@ find_tool() {
   local roots=()
   [ -n "${ANDROID_HOME:-}" ] && roots+=("$ANDROID_HOME")
   [ -n "${ANDROID_SDK_ROOT:-}" ] && roots+=("$ANDROID_SDK_ROOT")
-  roots+=("$HOME/android-sdk" /downloads/*/android-sdk /opt/android-sdk /usr/local/android-sdk)
+  roots+=("$HOME/android-sdk" /downloads/android-sdk /downloads/sdk /downloads/tools/android-sdk /downloads/tools/sdk /downloads/*/android-sdk /opt/android-sdk /usr/local/android-sdk)
   roots+=(/workspace/*/sdk /downloads/*/sdk "$HOME/Android/Sdk" "$HOME/sdk")
   local root hit
   for root in "${roots[@]}"; do
-    [ -n "$root" ] && [ -d "$root/build-tools" ] || continue
+    [ -n "$root" ] || continue
+    # الأدوات ممكن تكون مباشرة جوه الجذر أو جوه platform-tools
+    for direct in "$root/$name" "$root/platform-tools/$name"; do
+      [ -x "$direct" ] && { echo "$direct"; return; }
+    done
+    [ -d "$root/build-tools" ] || continue
     hit=$(ls -d "$root"/build-tools/*/"$name" 2>/dev/null | sort -V | tail -1)
     [ -n "$hit" ] && [ -x "$hit" ] && { echo "$hit"; return; }
   done
@@ -102,8 +108,8 @@ fi
 if [ -n "$VJSON" ]; then
   TMPJ=$(mktemp)
   case "$VJSON" in
-    http://*|https://*) curl -fsSL "$VJSON" -o "$TMPJ" || { rm -f "$TMPJ"; echo "GUARD FAIL — مش قادر أنزّل version.json: $VJSON"; exit 1; } ;;
-    *) cp "$VJSON" "$TMPJ" || { rm -f "$TMPJ"; echo "GUARD FAIL — مفيش version.json بالمسار: $VJSON"; exit 1; } ;;
+    http://*|https://*) curl -fsSL "$VJSON" -o "$TMPJ" || { rm -f "$TMPJ"; echo "GUARD ENV — مش قادر أنزّل version.json: $VJSON"; exit 3; } ;;
+    *) cp "$VJSON" "$TMPJ" || { rm -f "$TMPJ"; echo "GUARD USAGE — مفيش version.json بالمسار: $VJSON"; exit 2; } ;;
   esac
   python3 - "$TMPJ" "$VC" "$VN" "$SHA" "$SIZE" <<'PY'
 import json,sys
