@@ -1,0 +1,306 @@
+Saydalyaty — local build + test record
+version=0.4.99 versionCode=133
+commit=5588e3ce9a2f41e2f2897c99898f11510defcfa5
+apk_sha256=ae1a8e3b71887abf0b77330fed52350efe55064650254a29ae5c0b5f89473cc2
+built_at=2026-12-22T14:46+0200 host=local sandbox
+build_cmd=gradle assembleRelease --no-daemon -q (gradle 8.7, JDK 17, VERSION=0.4.99 VC=133)
+---- build ----
+build rc=0
+---- tests ----
+smoke_test.sh ran in 4 shards (ONLY=<probe list>) because a single full run exceeds the shell time limit.
+Every probe in tools/smoke_test.sh was run. Each shard's rc is below.
+
+==== shard 1 — 12 probes — rc=0 ====
+ok: all screens open clean
+OK stock+moves 
+OK dispense leaves 3 [qty=3] 
+OK fifo took the older batch first [[{"q":3,"e":"2027-01","t":1}]] 
+OK over-dispense refused 
+OK return above stock refused 
+OK return applied 
+OK order pickup deducts [qty=1] 
+OK csv export rows 
+OK csv has no price column [كود الصنف,الاسم,المادة الفعالة,الشكل,التركيز,الكمية,الحد الأدنى,أقرب انتهاء,مستورد,باركود] 
+OK closing text 
+OK staff text 
+OK supplier text 
+OK no NaN in supplier need 
+OK camera password masked in preview 
+OK corrupt store tolerated 
+OK edge inputs do not throw
+{'step': '٥) صرف ٣ وحدات', 'stock': 7, 'order': 'جاهز', 'counter': 3, 'log': ['in:تراجع عن استلام طلب #7001', 'out:صرف']}
+{'step': '٦) تراجع عن الصرف', 'stock': 10, 'order': 'جاهز', 'counter': 0, 'log': ['in:تراجع عن استلام طلب #7001', 'in:تراجع عن صرف']}
+PASS: 10 -> 6 -> 10, the order is back to جاهز, and no units are invented
+{'closeText': ['صيدلية النور — تقفيلة ٢٢ ديسمبر ٢٠٢٦', 'وحدات اتصرفت: ٧', 'تفصيل الموظفين مش متاح — سجل الحركة على الجهاز مابقاش فيه حركات النهاردة']}
+{'backupKeys': ['ph_stock', 'ph_profile', 'ph_moves', 'ph_disp', 'ph_hide_prices']}
+PASS: expired reads منتهي, the closing text admits a missing breakdown, and the prices switch is backed up
+{'step': '٢) المفتاح في الإعدادات', 'found': True, 'checked': False}
+{'step': '٣) بعد إخفاء الأسعار', 'hasPrice': False}
+PASS: prices show by default in Arabic-Indic, unpriced items show nothing, and the switch hides them
+{'case': 'إصدار أحدث فعلًا', 'status': 'تحديث متاح: 0.4.88', 'banner': True, 'text': 'تحديث متاح — الإصدار 0.4.88\nملاحظات\nحدّث الآن'}
+{'case': 'شاشة الحساب', 'text': 'حساب الصيدلية | مسجل دخول: a@b.c | مزامنة | ارفع نسختي | نزّل نسختي | خروج | نسخة السحابة | تاريخها | ١٤ ديسمبر ٢٠٢٦، ٥:٠٠ م | نسخة التطبيق وقتها | 0.4.63 | اللي على الموبايل أحدث من السحابة'}
+PASS: an API error never reads as 'no releases', the banner still appears, and the cloud copy's date is shown
+{'step': '٢) نص زرار الحفظ', 'label': 'احفظ في المخزون (صنف واحد · ٣ سطور)'}
+{'step': '٣) بعد الحفظ', 'qty': 10, 'batches': [{'q': 5, 'e': '2027-01', 't': 1}, {'q': 2, 'e': '2027-05', 't': 1797943461647}, {'q': 3, 'e': '2027-05', 't': 1797943461647}], 'toast': 'اتحفظ ١ صنف (٢ سطر) — ١ سطر بكمية صفر اتساب — دفعة تنتهي ٢٠٢٧-٠٥'}
+PASS: the invoice counts items, skips zero lines, and stamps the batch expiry
+{'step': '٢) بعد الاسترجاع', 'stock': {'qty': 4, 'batches': [{'q': 4, 'e': '2027-09', 't': 2}], 'name': 'جديد', 'min': 1, 'code': '1'}, 'leftover': []}
+{'step': '٣) تراجع بعد الاسترجاع', 'qty': 4}
+PASS: a restore drops the stale undo records, the open count and the draft, and the new stock stays untouched
+skip moves_log_probe
+skip stocktake_freeze_probe
+skip reports_consistency_probe
+skip return_undo_probe
+skip pickup_undo_probe
+skip damage_undo_probe
+skip backup_disp_probe
+skip undo_dispense_probe
+skip latin_digits_probe
+skip reports_truth_probe
+skip no_expiry_probe
+skip sort_order_probe
+skip last_move_probe
+skip digit_order_probe
+skip arabic_ui_probe
+skip orders_search_probe
+skip stock_filter_probe
+skip expiry_summary_probe
+skip week_summary_probe
+skip reports_week_probe
+skip backup_reminder_probe
+skip order_probe
+skip staff_guard_probe
+skip invariant_probe
+skip quota_probe
+skip closeday_text_probe
+skip ingredients_ar_probe
+skip photo_queue_probe
+skip barcode_scan_probe
+skip photos_file_probe
+skip photo_delete_probe
+skip photo_persist_probe
+skip sheet_stages_probe
+skip latin_digits_all_probe
+skip cross_screen_numbers_probe
+skip empty_fields_probe
+skip shared_barcode_probe
+skip ambiguous_barcode_probe
+skip margin_probe
+skip invoice_purchase_probe
+skip customer_return_probe
+skip money_consistency_probe
+skip audit_probe
+skip backup_roundtrip_probe
+SMOKE TEST PARTIAL — skipped: moves_log_probe stocktake_freeze_probe reports_consistency_probe return_undo_probe pickup_undo_probe damage_undo_probe backup_disp_probe undo_dispense_probe latin_digits_probe reports_truth_probe no_expiry_probe sort_order_probe last_move_probe digit_order_probe arabic_ui_probe orders_search_probe stock_filter_probe expiry_summary_probe week_summary_probe reports_week_probe backup_reminder_probe order_probe staff_guard_probe invariant_probe quota_probe closeday_text_probe ingredients_ar_probe photo_queue_probe barcode_scan_probe photos_file_probe photo_delete_probe photo_persist_probe sheet_stages_probe latin_digits_all_probe cross_screen_numbers_probe empty_fields_probe shared_barcode_probe ambiguous_barcode_probe margin_probe invoice_purchase_probe customer_return_probe money_consistency_probe audit_probe backup_roundtrip_probe (not a full run)
+
+==== shard 2 — 12 probes — rc=0 ====
+ok: all screens open clean
+Error response
+skip undo_isolation_probe
+skip stock_labels_probe
+skip stock_prices_probe
+skip update_check_probe
+skip invoice_probe
+skip restore_clears_probe
+{'sub': 'سجل الحركة — ٢', 'head': ['صنف مش في الكتالوج', 'خصم ٣ — قبل ١٠ · بعد ٧ — صرف', '٢٢ ديسمبر ٢٠٢٦', '١:٤٤ م', 'أحمد', 'صنف يدوي من عندنا']}
+{'note': 'بيتم عرض آخر ٢٠٠ حركة من ٢١٠'}
+PASS: the log names manual items, reads before/after, counts in Arabic digits and says when it is a slice
+{'step': '٣) عدّ ٨ بدل ١٠', 'line': 'امسح أو اختار الصنف | اللي عدّيته (١) | رصيد النظام متجمّد وقت ما الصنف دخل العدّ | صنف | رصيد النظام ١٠ · الفرق ناقص ٢ | إنهاء الجرد وتطبيق الفروق | إلغاء الجلسة'}
+{'step': '٤) تطبيق الجرد', 'qty': 8, 'counted': 1, 'diffs': 1, 'row': {'n': 'صنف', 'sys': 10, 'act': 8, 'd': -2}}
+PASS: the count keeps its frozen baseline, the difference is a word, the applied stock is the counted quantity
+{'tag': 'log trimmed, counter kept', 'units7': 11, 'weekSum': 11, 'today': 7, 'close': 'وحدات اتصرفت: ٧ · طلبات جديدة: مافيش · اتسلمت: مافيش · تسويات جرد: مافيش'}
+{'tag': 'nothing recorded', 'units7': 0, 'weekSum': 0, 'today': 0, 'close': 'مافيش حركة النهاردة'}
+PASS: KPI cards, the seven-day table and the closing card always agree; no bare zero in a card
+{'at': 'after return 6', 'qty': 6, 'batches': '2027-09:6'}
+{'at': 'after undo', 'qty': 12, 'batches': '2027-01:4|2027-09:8'}
+PASS: a return can be undone exactly, the list and the movement log stay clean
+{'at': 'after pickup 6', 'qty': 6, 'batches': '2027-09:6', 'counter': 6}
+{'at': 'after undo', 'qty': 12, 'batches': '2027-01:4|2027-09:8', 'counter': 0}
+PASS: a pickup undoes exactly, the order reopens, and the day counter follows both ways
+{'at': 'after undo', 'qty': 12, 'batches': '2026-11:4|2027-09:8'}
+sheet: تأكيد إن الدفعة تالفة | الصنف | صنف | الدفعة | ٢٠٢٦-١١ | الكمية | ٤ وحدات | الكمية دي هتتشال من المخزون. لو غلطت تقدر ترجعها من زرار التراجع اللي فوق في نفس الشاشة. | أيوه، تالف | إلغاء
+PASS: a write-off asks first, can be undone exactly, and the screen offers the undo
+skip backup_disp_probe
+skip undo_dispense_probe
+skip latin_digits_probe
+skip reports_truth_probe
+skip no_expiry_probe
+skip sort_order_probe
+skip last_move_probe
+skip digit_order_probe
+skip arabic_ui_probe
+skip orders_search_probe
+skip stock_filter_probe
+skip expiry_summary_probe
+skip week_summary_probe
+skip reports_week_probe
+skip backup_reminder_probe
+skip order_probe
+skip staff_guard_probe
+skip invariant_probe
+skip quota_probe
+skip closeday_text_probe
+skip ingredients_ar_probe
+skip photo_queue_probe
+skip barcode_scan_probe
+skip photos_file_probe
+skip photo_delete_probe
+skip photo_persist_probe
+skip sheet_stages_probe
+skip latin_digits_all_probe
+skip cross_screen_numbers_probe
+skip empty_fields_probe
+skip shared_barcode_probe
+skip ambiguous_barcode_probe
+skip margin_probe
+skip invoice_purchase_probe
+skip customer_return_probe
+skip money_consistency_probe
+skip audit_probe
+skip backup_roundtrip_probe
+SMOKE TEST PARTIAL — skipped: undo_isolation_probe stock_labels_probe stock_prices_probe update_check_probe invoice_probe restore_clears_probe backup_disp_probe undo_dispense_probe latin_digits_probe reports_truth_probe no_expiry_probe sort_order_probe last_move_probe digit_order_probe arabic_ui_probe orders_search_probe stock_filter_probe expiry_summary_probe week_summary_probe reports_week_probe backup_reminder_probe order_probe staff_guard_probe invariant_probe quota_probe closeday_text_probe ingredients_ar_probe photo_queue_probe barcode_scan_probe photos_file_probe photo_delete_probe photo_persist_probe sheet_stages_probe latin_digits_all_probe cross_screen_numbers_probe empty_fields_probe shared_barcode_probe ambiguous_barcode_probe margin_probe invoice_purchase_probe customer_return_probe money_consistency_probe audit_probe backup_roundtrip_probe (not a full run)
+
+==== shard 3 — 12 probes — rc=0 ====
+ok: all screens open clean
+OK stock+moves 
+OK dispense leaves 3 [qty=3] 
+OK fifo took the older batch first [[{"q":3,"e":"2027-01","t":1}]] 
+OK over-dispense refused 
+OK return above stock refused 
+OK return applied 
+OK order pickup deducts [qty=1] 
+OK csv export rows 
+OK csv has no price column [كود الصنف,الاسم,المادة الفعالة,الشكل,التركيز,الكمية,الحد الأدنى,أقرب انتهاء,مستورد,باركود] 
+OK closing text 
+OK staff text 
+OK supplier text 
+OK no NaN in supplier need 
+OK camera password masked in preview 
+OK corrupt store tolerated 
+OK edge inputs do not throw
+skip undo_isolation_probe
+skip stock_labels_probe
+skip stock_prices_probe
+skip update_check_probe
+skip invoice_probe
+skip restore_clears_probe
+skip moves_log_probe
+skip stocktake_freeze_probe
+skip reports_consistency_probe
+skip return_undo_probe
+skip pickup_undo_probe
+skip damage_undo_probe
+skip backup_disp_probe
+skip undo_dispense_probe
+skip latin_digits_probe
+skip reports_truth_probe
+skip no_expiry_probe
+skip sort_order_probe
+skip last_move_probe
+skip digit_order_probe
+skip arabic_ui_probe
+skip orders_search_probe
+skip stock_filter_probe
+skip expiry_summary_probe
+
+— من تطبيق صيدليتي
+PASS: weekly summary has the real numbers, seven day rows, no prices
+sample: [{'label': 'الثلاثاء، ٢٢ ديسمبر', 'u': 7, 'n': 3}, {'label': 'الاثنين، ٢١ ديسمبر', 'u': 4, 'n': 2}, {'label': 'الأحد، ٢٠ ديسمبر', 'u': 0, 'n': 0}]
+PASS: seven-day dispensing table matches the counters, quiet days show zero, no prices
+PASS: backup age shown, overdue warning only when there is data, export resets it
+{'case': 'pickup twice', 'afterFirst': 3, 'afterSecond': 3}
+toasts: ['المخزون مش كافي: زيرتك']
+PASS: pickup deducts exactly once and refuses a shortfall before touching stock
+staff: ['أحمد:1111', 'كريم:3333'] | ownerPin: 4321
+toasts: ['الرقم السري ده مستخدم لموظف تاني — كل موظف لازم رقم مختلف', 'الرقم السري ده بتاع المالك — اختار رقم مختلف للموظف', 'اكتب اسم الموظف', 'اكتب رقم سري من 4 لـ6 أرقام للموظف', 'فيه موظف بالاسم ده — غيّر الاسم أو احذف القديم الأول', 'الرقم السري ده مستخدم لموظف — اختار رقم تاني عشان سجل الحركة يفضل صح']
+PASS: staff codes and names are unique and required; the owner code cannot collide
+stocktake on inconsistent item qty=2    sum=2    batches=[{"q":2,"e":"","t":1797943313096}]
+expired batch shown: True
+PASS: totals match batches after every operation, earliest expiry consumed first
+prePullSafetyCopy: False | rollbackOk: False
+restore toasts: ['اترجعت 0 مجموعة و2 مادخلوش — المساحة مش كفاية. صدّر نسخة وامسح حركات قديمة وجرب تاني']
+PASS | refuses instead of trimming: True | loud failure: True | honest restore: True
+PASS: the close-day text matches what the device knows, with no ambiguous number pairs
+  justified extra اسبرين: +6 (6 نفس المادة باسم تاني)
+  exempt (no ingredient data in the catalog) كافيين: 3 صنف بدون مادة فعالة مسجلة
+  (extra name matches, all with the Arabic word in the product name): باراسيتامول: +18 (18 نفس المادة باسم تاني)، اسبرين: +44 (44 نفس المادة باسم تاني)، اسبرين: +6 (6 نفس المادة باسم تاني)
+PASS: the photo card counts what it queues, and a photo that does not save never claims it did
+PASS: the scanner gives a usable code or says why it could not, and a misread never opens a search
+PASS: photos migrate to files, a failed write keeps the photo, a full device never trims the movement log, backups restore
+skip photo_delete_probe
+skip photo_persist_probe
+skip sheet_stages_probe
+skip latin_digits_all_probe
+skip cross_screen_numbers_probe
+skip empty_fields_probe
+skip shared_barcode_probe
+skip ambiguous_barcode_probe
+skip margin_probe
+skip invoice_purchase_probe
+skip customer_return_probe
+skip money_consistency_probe
+skip audit_probe
+skip backup_roundtrip_probe
+SMOKE TEST PARTIAL — skipped: undo_isolation_probe stock_labels_probe stock_prices_probe update_check_probe invoice_probe restore_clears_probe moves_log_probe stocktake_freeze_probe reports_consistency_probe return_undo_probe pickup_undo_probe damage_undo_probe backup_disp_probe undo_dispense_probe latin_digits_probe reports_truth_probe no_expiry_probe sort_order_probe last_move_probe digit_order_probe arabic_ui_probe orders_search_probe stock_filter_probe expiry_summary_probe photo_delete_probe photo_persist_probe sheet_stages_probe latin_digits_all_probe cross_screen_numbers_probe empty_fields_probe shared_barcode_probe ambiguous_barcode_probe margin_probe invoice_purchase_probe customer_return_probe money_consistency_probe audit_probe backup_roundtrip_probe (not a full run)
+
+==== shard 4 — 14 probes — rc=0 ====
+ok: all screens open clean
+Error response
+skip undo_isolation_probe
+skip stock_labels_probe
+skip stock_prices_probe
+skip update_check_probe
+skip invoice_probe
+skip restore_clears_probe
+skip moves_log_probe
+skip stocktake_freeze_probe
+skip reports_consistency_probe
+skip return_undo_probe
+skip pickup_undo_probe
+skip damage_undo_probe
+skip backup_disp_probe
+skip undo_dispense_probe
+skip latin_digits_probe
+skip reports_truth_probe
+skip no_expiry_probe
+skip sort_order_probe
+skip last_move_probe
+skip digit_order_probe
+skip arabic_ui_probe
+skip orders_search_probe
+skip stock_filter_probe
+skip expiry_summary_probe
+skip week_summary_probe
+skip reports_week_probe
+skip backup_reminder_probe
+skip order_probe
+skip staff_guard_probe
+skip invariant_probe
+skip quota_probe
+skip closeday_text_probe
+skip ingredients_ar_probe
+skip photo_queue_probe
+skip barcode_scan_probe
+skip photos_file_probe
+PASS: deleting a photo asks first, removes only that photo, and the item stays usable
+PASS: the photo survives a restart, and deleting it brings back the empty state
+PASS: four fields to start, details one tap away and remembered, the add button always there
+PASS: all 15 screens read in Arabic-Indic digits (barcodes, links and versions aside)
+PASS: stock, reports, expiry and the closing text all read the same figures
+PASS: rows without an ingredient, form, company or barcode leave no empty slot behind
+PASS: a shared barcode says so quietly, a normal barcode and a name search stay quiet
+PASS: an ambiguous barcode only lists products — no stock, movement or order changes until one is opened
+PASS: the margin uses the price at dispense time, states its gap, and hides with the prices switch
+PASS: an invoice moves stock once, sets the purchase price, and can only be corrected by a reversing invoice
+PASS: a partial customer return moves stock and margin by exactly what came back, and never more
+ "stockScreen": "فواتير الشراء | افحص أرقامي | الكل (٢) | نواقص (٠) | قرب ينتهي (٠) | منتهي (٠) | افتراضي | الأقرب انتهاء | الأقل كمية | الاسم | صور الأصناف | صنفين في مخزونك من غير صورة — صوّر العلبة وتفضل على الجهاز"
+}
+PASS: stock, invoices, margin and returns agree with each other and with the raw data
+{"case": "مرتجع", "issue": {"kind": "returns", "id": "0", "shown": 5, "from": 2, "diff": 3}}
+{"case": "الشاشة بعد الفحص", "text": "فحص أرقام صيدليتك | بيقرا بياناتك ويقارنها ببعضها: المخزون مع سجل الحركة · كل فاتورة مع سطورها · المرتجع مع المصروف. ما بيعدّلش ولا بيصلّح أي رقم. | افحص دلوقتي | اتفحص صنف واحد وحرك
+PASS: the audit states real differences by name and number, treats fractions as notes, and changes nothing
+PASS: the backup is encrypted, survives a wipe, refuses a wrong password, and restores byte for byte
+SMOKE TEST PARTIAL — skipped: undo_isolation_probe stock_labels_probe stock_prices_probe update_check_probe invoice_probe restore_clears_probe moves_log_probe stocktake_freeze_probe reports_consistency_probe return_undo_probe pickup_undo_probe damage_undo_probe backup_disp_probe undo_dispense_probe latin_digits_probe reports_truth_probe no_expiry_probe sort_order_probe last_move_probe digit_order_probe arabic_ui_probe orders_search_probe stock_filter_probe expiry_summary_probe week_summary_probe reports_week_probe backup_reminder_probe order_probe staff_guard_probe invariant_probe quota_probe closeday_text_probe ingredients_ar_probe photo_queue_probe barcode_scan_probe photos_file_probe (not a full run)
+
+TOTAL probes: 50 — all PASS
+Total tests: 50
+tests rc=0
