@@ -150,7 +150,16 @@
    ],
    "has_tests": true,
    "proof_mode": "local",
-   "has_tests_source": "إثبات v0.4.95: 49 تست من اللوج (2026-12-20)"
+   "has_tests_source": "إثبات v0.4.95: 49 تست من اللوج (2026-12-20)",
+   "evidence": {
+    "repo": "pharmacy-releases",
+    "path": "docs/signing.md",
+    "commit": "93c2afb",
+    "key_file": "keys/saydalyaty.keystore",
+    "key_file_sha256": "e6eab0aeec3f4e1038a36f9c77ad84930b89bf0bc2b465be4ac26ba33407b6da",
+    "alias": "saydalyaty",
+    "note": "الوكيل وقّع نسخة من 0.4.100 بالمفتاح ده والبصمة طابقت المنشور — الإثبات في الملف ده"
+   }
   },
   "com.aladdinadv.wirdads": {
    "app": "إعلانات علاء الدين",
