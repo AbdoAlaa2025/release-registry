@@ -371,5 +371,7 @@
    "old_key_lost": true,
    "note": "التغيير قديم ومش بين آخر نسختين: 1.0.88 و1.0.89 الاتنين d04014ae والسجل صح. اللي على ≤1.0.27 (المفتاح القديم الضايع) لازم يشيل التطبيق."
   }
- }
+ },
+ "changelog_required": true,
+ "_changelog_note": "كل إصدار منشور لازم يكون معاه وصف تغيير حقيقي (مش «release vX-vcN» ومش فاضي ومش debug/proof). الحارس: tools/changelog_guard.py · الدالة: error_for(body, tag) · قرار الوالد 2026-12-22."
 }
