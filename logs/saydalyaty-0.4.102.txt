@@ -1,0 +1,19 @@
+Saydalyaty — local build + test record
+version=0.4.102 versionCode=136
+commit=04c7066fc9a4398fbe6c180eba2843f4e88de262
+apk_sha256=6c97396c747e1bd3957f136b0ff953e48f184a7a110df8a064d9b1afb6341320
+built_at=2026-12-23T19:08+0200 host=local sandbox
+build_cmd=gradle assembleRelease --no-daemon -q (VERSION=0.4.102 VC=136)
+---- build ----
+build rc=0
+---- tests ----
+ran_by=tools/run_all.py, 4 shards, marker commit 04c7066fc9a4
+shard 1: 14 probes, rc=0, ok=True
+shard 2: 13 probes, rc=0, ok=True
+shard 3: 13 probes, rc=0, ok=True
+shard 4: 13 probes, rc=0, ok=True
+probes run: undo_isolation_probe, stock_labels_probe, stock_prices_probe, update_check_probe, update_failure_probe, matgary_import_probe, update_banner_probe, invoice_probe, restore_clears_probe, moves_log_probe, stocktake_freeze_probe, reports_consistency_probe, return_undo_probe, pickup_undo_probe, damage_undo_probe, backup_disp_probe, undo_dispense_probe, latin_digits_probe, reports_truth_probe, no_expiry_probe, sort_order_probe, last_move_probe, digit_order_probe, arabic_ui_probe, orders_search_probe, stock_filter_probe, expiry_summary_probe, week_summary_probe, reports_week_probe, backup_reminder_probe, order_probe, staff_guard_probe, invariant_probe, quota_probe, closeday_text_probe, ingredients_ar_probe, photo_queue_probe, barcode_scan_probe, photos_file_probe, photo_delete_probe, photo_persist_probe, sheet_stages_probe, latin_digits_all_probe, cross_screen_numbers_probe, empty_fields_probe, shared_barcode_probe, ambiguous_barcode_probe, margin_probe, invoice_purchase_probe, customer_return_probe, money_consistency_probe, audit_probe, backup_roundtrip_probe
+
+TOTAL probes: 53, all PASS
+Total tests: 53
+tests rc=0
