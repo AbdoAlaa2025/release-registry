@@ -1,0 +1,59 @@
+saydalyaty 0.4.107 (VC141) — build+test log
+commit: c36154088baba1e358103fac9146c47581b22f9d
+TESTS_RC=0
+--- shard 1 ---
+PASS: 10 -> 6 -> 10, the order is back to جاهز, and no units are invented
+PASS: expired reads منتهي, the closing text admits a missing breakdown, and the prices switch is backed up
+PASS: prices show by default in Arabic-Indic, unpriced items show nothing, and the switch hides them
+PASS: an API error never reads as 'no releases', the banner still appears, and the cloud copy's date is shown
+PASS: the invoice counts items, skips zero lines, and stamps the batch expiry
+PASS: a restore drops the stale undo records, the open count and the draft, and the new stock stays untouched
+PASS: the log names manual items, reads before/after, counts in Arabic digits and says when it is a slice
+PASS: the count keeps its frozen baseline, the difference is a word, the applied stock is the counted quantity
+PASS: KPI cards, the seven-day table and the closing card always agree; no bare zero in a card
+PASS: a return can be undone exactly, the list and the movement log stay clean
+PASS: a pickup undoes exactly, the order reopens, and the day counter follows both ways
+PASS: a write-off asks first, can be undone exactly, and the screen offers the undo
+PASS: dispense counters and stock round-trip through a backup; restore sheet names the gaps in Arabic digits
+PASS: undo restores the exact batches and cleans the movement log
+--- shard 2 ---
+PASS: no Arabic line shows Latin digits
+PASS: closing card is honest, counts agree, weekday names correct, company names flagged
+PASS: reports list the items that have no expiry date, and say so when there are none
+PASS: stock sorting works and the order text carries the items with no prices
+PASS: item sheet shows the newest movement for the item, in Arabic-Indic digits, with no price
+PASS: digits keep their order in Arabic text; codes display Arabic-Indic, input and search stay Latin
+PASS: Arabic-Indic digits, no price on the stock screen, banner only offers a newer release
+PASS: orders search works by name, phone and order number
+PASS: stock filters and chip counts match the data
+PASS: expiry summary totals the units at risk and shares them without prices
+PASS: weekly summary has the real numbers, seven day rows, no prices
+PASS: seven-day dispensing table matches the counters, quiet days show zero, no prices
+PASS: backup age shown, overdue warning only when there is data, export resets it
+PASS: pickup deducts exactly once and refuses a shortfall before touching stock
+--- shard 3 ---
+PASS: staff codes and names are unique and required; the owner code cannot collide
+PASS: totals match batches after every operation, earliest expiry consumed first
+PASS | refuses instead of trimming: True | loud failure: True | honest restore: True
+PASS: the close-day text matches what the device knows, with no ambiguous number pairs
+PASS: the photo card counts what it queues, and a photo that does not save never claims it did
+PASS: the scanner gives a usable code or says why it could not, and a misread never opens a search
+PASS: photos migrate to files, a failed write keeps the photo, a full device never trims the movement log, backups restore
+PASS: deleting a photo asks first, removes only that photo, and the item stays usable
+PASS: the photo survives a restart, and deleting it brings back the empty state
+PASS: four fields to start, details one tap away and remembered, the add button always there
+PASS: all 15 screens read in Arabic-Indic digits (barcodes, links and versions aside)
+PASS: stock, reports, expiry and the closing text all read the same figures
+PASS: rows without an ingredient, form, company or barcode leave no empty slot behind
+--- shard 4 ---
+PASS: a shared barcode says so quietly, a normal barcode and a name search stay quiet
+PASS: an ambiguous barcode only lists products — no stock, movement or order changes until one is opened
+PASS: the margin uses the price at dispense time, states its gap, and hides with the prices switch
+PASS: an invoice moves stock once, sets the purchase price, and can only be corrected by a reversing invoice
+PASS: a partial customer return moves stock and margin by exactly what came back, and never more
+PASS: stock, invoices, margin and returns agree with each other and with the raw data
+PASS: the audit states real differences by name and number, treats fractions as notes, and changes nothing
+PASS: the backup is encrypted, survives a wipe, refuses a wrong password, and restores byte for byte
+TOTAL_PASS=49
+BUILD: gradle assembleRelease rc=0
+APK sha256=9b727ae58563e46b8b7d7c59d196bcb688542b565e4a864d43c714497b82129c
