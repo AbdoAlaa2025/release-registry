@@ -1,0 +1,20 @@
+Saydalyaty — local build + test record
+version=0.4.107 versionCode=141
+commit=506346aea79f6ed7fb716a8623d18fb5b2781258
+apk_sha256=9b727ae58563e46b8b7d7c59d196bcb688542b565e4a864d43c714497b82129c
+built_at=2026-12-29T08:08+0200 host=local sandbox
+build_cmd=gradle assembleRelease --no-daemon -q (VERSION=0.4.107 VC=141)
+---- build ----
+build rc=0
+---- tests ----
+ran_by=tools/release.sh tests 1..4 (bash tools/smoke_test.sh per shard)
+shard 1: 17 probes, rc=0, ok=True
+shard 2: 14 probes, rc=0, ok=True
+shard 3: 13 probes, rc=0, ok=True
+shard 4: 8 probes, rc=0, ok=True
+
+TOTAL probes: 52, all PASS
+Total tests: 52
+tests rc=0
+---- signing ----
+v2=true v3=true cert=843be6724ea13baa190cf62ea8534628b2fc3863dfbc54ec210fc585a734cb91
