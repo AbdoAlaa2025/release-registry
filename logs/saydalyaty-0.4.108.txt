@@ -1,0 +1,20 @@
+Saydalyaty — local build + test record
+version=0.4.108 versionCode=142
+commit=63cf9117e7ab43c11e8e5e3e0cf486ef190a1c02
+built_at=2026-12-30T08:50:31+02:00 host=local sandbox
+build_cmd=gradle assembleRelease --no-daemon -q (VERSION=0.4.108 VC=142)
+---- build ----
+build rc=0
+---- tests ----
+ran_by=tools/release.sh tests 1..4 (bash tools/smoke_test.sh per shard)
+shard 1: 17 probes, rc=0, ok=True
+shard 2: 16 probes, rc=0, ok=True
+shard 3: 13 probes, rc=0, ok=True
+shard 4: 8 probes, rc=0, ok=True
+
+TOTAL probes: 54, all PASS
+Total tests: 54
+tests rc=0
+---- upgrade gate ----
+بوابة الترقية بتتشغّل جوه النشر على الإصدار المسودة (0.4.107 ← v0.4.108)
+وسطر «البيانات سليمة» بيتطبع في لوج النشر
