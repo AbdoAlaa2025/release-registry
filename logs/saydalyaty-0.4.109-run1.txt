@@ -1,0 +1,17 @@
+Saydalyaty — local build + test record
+version=0.4.109 versionCode=143
+commit=d65ac9179a6c99601697dba56acd4ab4459ae316
+built_at=2026-12-31T08:10:53+02:00 host=local sandbox
+build_cmd=gradle assembleRelease --no-daemon -q (VERSION=0.4.109 VC=143)
+---- tests ----
+ran_by=tools/release.sh tests 1 2 3 4 (sequential shards)
+shard 1: 17 probes, rc=0
+shard 2: 16 probes, rc=0
+shard 3: 15 probes, rc=0
+shard 4: 8 probes, rc=0
+TOTAL probes: 56, all PASS
+Total tests: 56
+tests rc=0
+---- upgrade gate ----
+بوابة الترقية بتتشغّل جوه النشر على الإصدار المسودة (0.4.108 ← v0.4.109)
+وسطر «البيانات سليمة» بيتطبع في لوج النشر
