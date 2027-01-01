@@ -1,0 +1,12 @@
+Saydalyaty — local build + test record
+version=0.4.113 versionCode=147
+commit=8349692bc67c6329a0320d6b81d3507ec1fb2723
+built_at=2027-01-01T14:52:48+02:00
+---- tests ----
+shards 1-4: 17+15+15+10 = 57 probes, all PASS
+Total tests: 57
+tests rc=0
+---- new this version ----
+بوابة emu-smoke بقت تتحقق من بصمة شاشة EMU-SCREEN: home + ترفض أي نص خطأ على الشاشة + emu_gate يرفض إثبات من غير بصمة
+---- gates ----
+بوابة الترقية + emu-smoke (بصمة شاشة) على المسودة قبل النشر
