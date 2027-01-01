@@ -1,0 +1,20 @@
+Saydalyaty — local build + test record
+version=0.4.112 versionCode=146
+commit=24f30ee84dc1b2a84070c0fe783032ca6c1a406c
+built_at=2027-01-01T10:42:53+02:00
+---- tests ----
+suite: python3 tools/run_all.py --workers 1 — 58 probes, rc=0, all PASS
+Total tests: 58
+tests rc=0
+---- fixed this run ----
+update_banner_probe: الشبكة الحقيقية مقفولة على مستوى المتصفح (CDP_BLOCK_HOSTS) + استقرار الحالة بدل 300 مللي ثابتة
+---- new this version ----
+بند ٢: التوقّع الموسمي للشراء من سجل الصرف المحلي + seasonal_forecast_probe
+---- build ----
+ok: version.properties = 0.4.112 / 146
+INPUT HEALTH OK: 72 ملف اتقرأ كامل (9758135 بايت) بحد 15 ثانية للملف
+ok: مفيش نسخة جانبية — الريبو هو المصدر الوحيد (/downloads/rel/app/src/main/assets/app.js)
+ok: all required screens present in the packaged UI file
+logged build inputs to /downloads/build/BUILD_LOG.txt
+---- gates ----
+بوابة الترقية + emu-smoke على المسودة قبل النشر
