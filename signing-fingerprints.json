@@ -1,7 +1,7 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 29,
- "updated": "2026-12-20",
+ "version": 30,
+ "updated": "2027-01-01",
  "apps": {
   "com.aladdinadv.wird": {
    "app": "وِرد WIRD",
@@ -250,6 +250,20 @@
    "has_tests": null,
    "proof_mode": "local",
    "has_tests_source": "مش شايفين السورس — مش بنقول لأ"
+  },
+  "com.aladdinadv.madineti": {
+   "app": "مدينتي MADINETI",
+   "repo": "madineti-releases",
+   "visibility": "public",
+   "sha256": "39e954a07ce5ee4f8effb0a736c34f5ee442b3c3dbb14d3661634a845b253add",
+   "key_state": "release",
+   "notes": "",
+   "sha256_history": [
+    "39e954a07ce5ee4f8effb0a736c34f5ee442b3c3dbb14d3661634a845b253add"
+   ],
+   "has_tests": true,
+   "proof_mode": "local",
+   "has_tests_source": "testsrc=166 proof=emu-smoke (EMU-SCREEN + sha256 of the gated APK)"
   }
  },
  "repo_verified_at": "2026-12-20",
