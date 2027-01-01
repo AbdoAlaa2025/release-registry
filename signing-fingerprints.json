@@ -1,6 +1,6 @@
 {
  "_comment": "Central signing registry. One file, read by every release workflow. A build fails if its package name is not listed, or its certificate SHA-256 differs, or it is debug-signed/debuggable.",
- "version": 30,
+ "version": 31,
  "updated": "2027-01-01",
  "apps": {
   "com.aladdinadv.wird": {
@@ -264,6 +264,20 @@
    "has_tests": true,
    "proof_mode": "local",
    "has_tests_source": "testsrc=166 proof=emu-smoke (EMU-SCREEN + sha256 of the gated APK)"
+  },
+  "com.aladdinadv.yugioh": {
+   "app": "يوغي يو YUGIOH",
+   "repo": "yugioh-releases",
+   "visibility": "public",
+   "sha256": "4d56d86b5f93e840bb9ae6d7cfbb630692a9ae616a2a77b048bbcbaebd234cce",
+   "key_state": "release",
+   "notes": "0.6.1 — المفتاح اتغير من 09c80f96…f217 (0.5.3) من غير سلسلة تدوير",
+   "sha256_history": [
+    "4d56d86b5f93e840bb9ae6d7cfbb630692a9ae616a2a77b048bbcbaebd234cce"
+   ],
+   "has_tests": null,
+   "proof_mode": "local",
+   "has_tests_source": "مفيش إثبات منشور — الفحص من المانيفست والشهادة"
   }
  },
  "repo_verified_at": "2026-12-20",
