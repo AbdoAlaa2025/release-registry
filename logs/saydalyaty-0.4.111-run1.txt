@@ -1,0 +1,14 @@
+Saydalyaty — local build + test record
+version=0.4.111 versionCode=145
+commit=8483f5b9988ca144c33f161e26817119582d3339
+built_at=2027-01-01T09:11:54+02:00
+---- tests ----
+shard 1: 17 probes, rc=0
+shard 2: 15 probes, rc=0
+shard 3: 15 probes, rc=0
+shard 4: 8 probes, rc=0
+TOTAL probes: 55, all PASS
+Total tests: 55
+tests rc=0
+---- gates ----
+بوابة الترقية + emu-smoke على المسودة قبل النشر
