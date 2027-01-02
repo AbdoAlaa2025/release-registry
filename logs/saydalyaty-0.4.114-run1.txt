@@ -1,0 +1,12 @@
+Saydalyaty — local build + test record
+version=0.4.114 versionCode=148
+commit=c7ef8fe6a9bdb7d0916395bf5b5fc9ba5e691b19
+built_at=2027-01-02T08:47:29+02:00
+---- tests ----
+shards 1-4: 17+15+15+12 = 59 probes, all PASS
+Total tests: 59
+tests rc=0
+---- new this version ----
+تاب «الرئيسية» بدل تاب «بحث» المكرر + أيقونة بيت + nav_labels_probe
+---- gates ----
+بوابة الترقية + emu-smoke (بصمة شاشة home · أرضية 400 لون · رفض دايلوج النظام ونص الخطأ)
